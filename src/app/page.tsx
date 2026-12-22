@@ -3,6 +3,7 @@ import InquiryForm from "@/components/InquiryForm";
 import Hero3DScene from "@/components/Hero3DScene";
 import Tilt3DCard from "@/components/Tilt3DCard";
 import Reveal3D from "@/components/Reveal3D";
+import CinematicLogoGate from "@/components/CinematicLogoGate";
 
 const MARQUEE_STACK = [
   "NEXT.JS 16",
@@ -157,82 +158,84 @@ export default function PortfolioPage() {
       </header>
 
       <main id="main-content" className="flex-1">
-        {/* MONUMENTAL MONOCHROME 3D HERO */}
-        <section className="relative min-h-screen flex flex-col justify-between overflow-hidden bg-black bg-grid-black pt-32 pb-14">
-          {/* Real-Time Monochrome Silver 3D Geodesic Core + Dual Gyro Rings */}
-          <Hero3DScene />
+        {/* 3D CINEMATIC SPLIT-WING LOGO VAULT OPENING -> MONUMENTAL HERO */}
+        <CinematicLogoGate>
+          <section className="relative h-full w-full flex flex-col justify-between overflow-hidden bg-black bg-grid-black pt-24 pb-8">
+            {/* Real-Time Monochrome Silver 3D Geodesic Core + Dual Gyro Rings */}
+            <Hero3DScene />
 
-          {/* Studio Soft Top Rim Light */}
-          <div className="pointer-events-none absolute -top-44 left-1/2 -translate-x-1/2 w-[720px] h-[340px] rounded-full bg-white/[0.07] blur-[120px]" />
-          <div className="pointer-events-none absolute bottom-0 inset-x-0 h-40 bg-gradient-to-t from-black to-transparent" />
+            {/* Studio Soft Top Rim Light */}
+            <div className="pointer-events-none absolute -top-44 left-1/2 -translate-x-1/2 w-[720px] h-[340px] rounded-full bg-white/[0.07] blur-[120px]" />
+            <div className="pointer-events-none absolute bottom-0 inset-x-0 h-36 bg-gradient-to-t from-black to-transparent" />
 
-          <div className="relative z-10 max-w-5xl mx-auto px-5 sm:px-8 text-center my-auto py-8">
-            {/* Floating 3D Metallic A.L.X. Emblem */}
-            <div className="mx-auto mb-7 w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center animate-logo-3d">
-              <Image
-                src="/images/alx-mark.png"
-                alt="A.L.X. Digital Emblem"
-                width={80}
-                height={80}
-                priority
-                className="w-full h-full object-contain drop-shadow-[0_12px_32px_rgba(255,255,255,0.22)]"
-              />
-            </div>
-
-            <div className="inline-flex items-center gap-2 rounded-full bg-white/[0.04] backdrop-blur-md border border-white/[0.12] px-4 py-1.5 text-[11px] font-medium tracking-wide text-zinc-300 mb-7 animate-fade-in-up">
-              <span className="relative flex h-1.5 w-1.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-400" />
-              </span>
-              <span>AVAILABLE FOR NEW PROJECTS • US, UK &amp; GLOBAL</span>
-            </div>
-
-            <h1 className="text-4xl sm:text-6xl lg:text-[74px] font-bold tracking-[-0.04em] leading-[1.02] max-w-4xl mx-auto animate-fade-in-up">
-              <span className="text-white">AI-powered websites that </span>
-              <span className="text-transparent bg-clip-text bg-gradient-to-b from-white via-zinc-300 to-zinc-500">
-                book clients while you sleep.
-              </span>
-            </h1>
-
-            <p className="mt-7 text-base sm:text-lg text-zinc-400 max-w-xl mx-auto leading-relaxed font-normal">
-              Bespoke Next.js web engineering, 24/7 custom AI receptionists, and private Postgres
-              portals — crafted for clinics and modern businesses.
-            </p>
-
-            <div className="mt-10 flex flex-wrap items-center justify-center gap-3.5">
-              <a
-                href="#contact"
-                className="btn-shimmer rounded-full bg-white hover:bg-zinc-200 hover:-translate-y-0.5 text-black px-8 py-4 text-sm font-bold shadow-[0_12px_40px_-10px_rgba(255,255,255,0.35)] transition"
-              >
-                Request Free Custom Preview →
-              </a>
-              <a
-                href="#work"
-                className="rounded-full bg-white/[0.04] hover:bg-white/[0.1] border border-white/[0.15] text-white px-7 py-4 text-sm font-semibold transition"
-              >
-                View Live Production Work
-              </a>
-            </div>
-          </div>
-
-          {/* Architectural Hairline Metrics Strip */}
-          <div className="relative z-10 max-w-4xl w-full mx-auto px-5 sm:px-8 pt-6">
-            <div className="grid grid-cols-3 divide-x divide-white/[0.1] rounded-2xl bg-white/[0.02] backdrop-blur-md border border-white/[0.08] py-5">
-              <div className="text-center px-3">
-                <p className="font-mono text-xl sm:text-2xl font-bold text-white">7 Days</p>
-                <p className="text-[11px] sm:text-xs text-zinc-500 mt-1">Idea to Production</p>
+            <div className="relative z-10 max-w-5xl mx-auto px-5 sm:px-8 text-center my-auto py-4">
+              {/* Floating 3D Metallic A.L.X. Emblem */}
+              <div className="mx-auto mb-5 w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center animate-logo-3d">
+                <Image
+                  src="/images/alx-mark.png"
+                  alt="A.L.X. Digital Emblem"
+                  width={64}
+                  height={64}
+                  priority
+                  className="w-full h-full object-contain drop-shadow-[0_12px_32px_rgba(255,255,255,0.22)]"
+                />
               </div>
-              <div className="text-center px-3">
-                <p className="font-mono text-xl sm:text-2xl font-bold text-white">24/7 AI</p>
-                <p className="text-[11px] sm:text-xs text-zinc-500 mt-1">Automated Bookings</p>
+
+              <div className="inline-flex items-center gap-2 rounded-full bg-white/[0.04] backdrop-blur-md border border-white/[0.12] px-4 py-1.5 text-[11px] font-medium tracking-wide text-zinc-300 mb-5 animate-fade-in-up">
+                <span className="relative flex h-1.5 w-1.5">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-400" />
+                </span>
+                <span>AVAILABLE FOR NEW PROJECTS • US, UK &amp; GLOBAL</span>
               </div>
-              <div className="text-center px-3">
-                <p className="font-mono text-xl sm:text-2xl font-bold text-white">100%</p>
-                <p className="text-[11px] sm:text-xs text-zinc-500 mt-1">Code Ownership</p>
+
+              <h1 className="text-3xl sm:text-5xl lg:text-[68px] font-bold tracking-[-0.04em] leading-[1.03] max-w-4xl mx-auto animate-fade-in-up">
+                <span className="text-white">AI-powered websites that </span>
+                <span className="text-transparent bg-clip-text bg-gradient-to-b from-white via-zinc-300 to-zinc-500">
+                  book clients while you sleep.
+                </span>
+              </h1>
+
+              <p className="mt-5 text-sm sm:text-lg text-zinc-400 max-w-xl mx-auto leading-relaxed font-normal">
+                Bespoke Next.js web engineering, 24/7 custom AI receptionists, and private Postgres
+                portals — crafted for clinics and modern businesses.
+              </p>
+
+              <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+                <a
+                  href="#contact"
+                  className="btn-shimmer rounded-full bg-white hover:bg-zinc-200 hover:-translate-y-0.5 text-black px-8 py-3.5 text-sm font-bold shadow-[0_12px_40px_-10px_rgba(255,255,255,0.35)] transition"
+                >
+                  Request Free Custom Preview →
+                </a>
+                <a
+                  href="#work"
+                  className="rounded-full bg-white/[0.04] hover:bg-white/[0.1] border border-white/[0.15] text-white px-7 py-3.5 text-sm font-semibold transition"
+                >
+                  View Live Production Work
+                </a>
               </div>
             </div>
-          </div>
-        </section>
+
+            {/* Architectural Hairline Metrics Strip */}
+            <div className="relative z-10 max-w-4xl w-full mx-auto px-5 sm:px-8">
+              <div className="grid grid-cols-3 divide-x divide-white/[0.1] rounded-2xl bg-white/[0.02] backdrop-blur-md border border-white/[0.08] py-4">
+                <div className="text-center px-3">
+                  <p className="font-mono text-lg sm:text-2xl font-bold text-white">7 Days</p>
+                  <p className="text-[11px] sm:text-xs text-zinc-500 mt-0.5">Idea to Production</p>
+                </div>
+                <div className="text-center px-3">
+                  <p className="font-mono text-lg sm:text-2xl font-bold text-white">24/7 AI</p>
+                  <p className="text-[11px] sm:text-xs text-zinc-500 mt-0.5">Automated Bookings</p>
+                </div>
+                <div className="text-center px-3">
+                  <p className="font-mono text-lg sm:text-2xl font-bold text-white">100%</p>
+                  <p className="text-[11px] sm:text-xs text-zinc-500 mt-0.5">Code Ownership</p>
+                </div>
+              </div>
+            </div>
+          </section>
+        </CinematicLogoGate>
 
         {/* SUBTLE MONOCHROME ENGINEERING MARQUEE */}
         <section className="border-y border-white/[0.08] bg-[#050505] py-4 overflow-hidden">
