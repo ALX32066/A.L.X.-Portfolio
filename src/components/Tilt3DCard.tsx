@@ -45,13 +45,13 @@ export default function Tilt3DCard({
       style={{ transform, transformStyle: "preserve-3d" }}
       className={`relative transition-transform duration-300 ease-out will-change-transform ${className}`}
     >
-      {/* Dynamic Cursor-Tracking Specular Spotlight */}
+      {/* Dynamic Cursor-Tracking Titanium Silver Specular Spotlight */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 rounded-[inherit] transition-opacity duration-300 z-10"
         style={{
           opacity: glowPos.active ? 1 : 0,
-          background: `radial-gradient(420px circle at ${glowPos.x}% ${glowPos.y}%, rgba(56, 189, 248, 0.14), transparent 60%)`,
+          background: `radial-gradient(460px circle at ${glowPos.x}% ${glowPos.y}%, rgba(255, 255, 255, 0.085), transparent 62%)`,
         }}
       />
       {children}

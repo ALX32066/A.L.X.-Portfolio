@@ -9,10 +9,10 @@ interface Vec3 {
 }
 
 /**
- * Pure-Black Stealth 3D Motion Engine:
- * - Rotating 3D geodesic metallic-silver & cyan core
- * - Dual counter-rotating 3D orbital gyro rings
- * - 3D Z-depth drifting starfield reacting to mouse tilt & scroll parallax
+ * Monochrome Titanium / Silver 3D Motion Engine for Pure Black Luxury UI:
+ * - Sculpted rotating 3D geodesic chrome sphere
+ * - Dual counter-rotating hairline metallic gyro rings
+ * - Subtle 3D depth dust particles reacting to mouse tilt & scroll parallax
  */
 export default function Hero3DScene() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -33,7 +33,6 @@ export default function Hero3DScene() {
     let targetY = 0;
     let scrollFactor = 0;
 
-    // 72-node geodesic 3D sphere
     const nodes: Vec3[] = [];
     const nodeCount = 72;
     const goldenAngle = Math.PI * (3 - Math.sqrt(5));
@@ -56,7 +55,6 @@ export default function Hero3DScene() {
       }
     }
 
-    // Dual 3D gyroscopic orbital rings
     const ringA: Vec3[] = [];
     const ringB: Vec3[] = [];
     for (let i = 0; i < 72; i++) {
@@ -65,8 +63,7 @@ export default function Hero3DScene() {
       ringB.push({ x: Math.cos(a) * 1.24, y: Math.cos(a) * 0.82, z: Math.sin(a) * 1.24 });
     }
 
-    // 3D Starfield flying gently toward the camera
-    const stars = Array.from({ length: 70 }, () => ({
+    const stars = Array.from({ length: 64 }, () => ({
       x: (Math.random() - 0.5) * 4.5,
       y: (Math.random() - 0.5) * 3.2,
       z: Math.random() * 3.2 + 0.4,
@@ -107,12 +104,13 @@ export default function Hero3DScene() {
 
       const cx = width * 0.5;
       const cy = height * 0.47 - scrollFactor * 60;
-      const scale = Math.min(width, height) * (width >= 768 ? 0.36 : 0.38) * (1 + scrollFactor * 0.22);
+      const scale =
+        Math.min(width, height) * (width >= 768 ? 0.36 : 0.38) * (1 + scrollFactor * 0.22);
 
-      // 1. 3D Depth Starfield drifting forward
+      // 1. Subtle silver depth dust particles
       for (const s of stars) {
         if (!reducedMotion) {
-          s.z -= 0.0065;
+          s.z -= 0.0055;
           if (s.z < 0.25) {
             s.z = 3.5;
             s.x = (Math.random() - 0.5) * 4.5;
@@ -120,18 +118,18 @@ export default function Hero3DScene() {
           }
         }
         const p = 1.6 / s.z;
-        const sx = cx + (s.x - mouseX * 0.25) * scale * p;
-        const sy = cy + (s.y - mouseY * 0.2) * scale * p;
-        const alpha = Math.min(0.65, (3.5 - s.z) * 0.22);
-        const r = Math.max(0.6, (3.6 - s.z) * 0.55);
+        const sx = cx + (s.x - mouseX * 0.22) * scale * p;
+        const sy = cy + (s.y - mouseY * 0.18) * scale * p;
+        const alpha = Math.min(0.45, (3.5 - s.z) * 0.16);
+        const r = Math.max(0.55, (3.6 - s.z) * 0.48);
         ctx.beginPath();
         ctx.arc(sx, sy, r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(226, 232, 240, ${alpha})`;
+        ctx.fillStyle = `rgba(244, 244, 245, ${alpha})`;
         ctx.fill();
       }
 
-      const rotY = elapsed * 0.32 + mouseX * 0.55;
-      const rotX = 0.24 + Math.sin(elapsed * 0.4) * 0.1 + mouseY * 0.38;
+      const rotY = elapsed * 0.28 + mouseX * 0.5;
+      const rotX = 0.22 + Math.sin(elapsed * 0.38) * 0.08 + mouseY * 0.34;
       const cosY = Math.cos(rotY);
       const sinY = Math.sin(rotY);
       const cosX = Math.cos(rotX);
@@ -151,46 +149,42 @@ export default function Hero3DScene() {
         return { sx: cx + x1 * scale * p, sy: cy + y2 * scale * p, depth: z2 };
       };
 
-      // Subtle chrome-cyan core aura on pure black
+      // Soft pure-white studio spotlight behind core
       const glow = ctx.createRadialGradient(cx, cy, scale * 0.05, cx, cy, scale * 1.45);
-      glow.addColorStop(0, "rgba(56, 189, 248, 0.15)");
-      glow.addColorStop(0.45, "rgba(255, 255, 255, 0.04)");
+      glow.addColorStop(0, "rgba(255, 255, 255, 0.09)");
+      glow.addColorStop(0.5, "rgba(161, 161, 170, 0.03)");
       glow.addColorStop(1, "rgba(0, 0, 0, 0)");
       ctx.fillStyle = glow;
       ctx.beginPath();
       ctx.arc(cx, cy, scale * 1.45, 0, Math.PI * 2);
       ctx.fill();
 
-      // 2. Geodesic Metallic + Cyan Mesh
+      // 2. Monochrome Metallic Silver Geodesic Sphere
       const projected = nodes.map((n) => project(n));
       for (const [i, j] of edges) {
         const a = projected[i];
         const b = projected[j];
         const depth = (a.depth + b.depth) * 0.5;
-        const alpha = Math.max(0.05, Math.min(0.42, (depth + 1.1) * 0.2));
+        const alpha = Math.max(0.03, Math.min(0.28, (depth + 1.05) * 0.14));
         ctx.beginPath();
         ctx.moveTo(a.sx, a.sy);
         ctx.lineTo(b.sx, b.sy);
-        ctx.strokeStyle =
-          depth > 0.35
-            ? `rgba(226, 232, 240, ${alpha})`
-            : `rgba(56, 189, 248, ${alpha * 0.85})`;
-        ctx.lineWidth = depth > 0.3 ? 1.0 : 0.55;
+        ctx.strokeStyle = `rgba(228, 228, 231, ${alpha})`;
+        ctx.lineWidth = depth > 0.3 ? 0.9 : 0.45;
         ctx.stroke();
       }
 
       for (const p of projected) {
-        const alpha = Math.max(0.15, Math.min(0.95, (p.depth + 1.1) * 0.45));
-        const r = p.depth > 0.35 ? 2.2 : 1.2;
+        const alpha = Math.max(0.1, Math.min(0.85, (p.depth + 1.05) * 0.4));
+        const r = p.depth > 0.38 ? 2.0 : 1.1;
         ctx.beginPath();
         ctx.arc(p.sx, p.sy, r, 0, Math.PI * 2);
-        ctx.fillStyle =
-          p.depth > 0.45 ? `rgba(255, 255, 255, ${alpha})` : `rgba(56, 189, 248, ${alpha})`;
+        ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
         ctx.fill();
       }
 
-      // 3. Counter-Rotating Dual 3D Gyro Rings
-      const drawRing = (ring: Vec3[], spin: number, color: string, satColor: string) => {
+      // 3. Dual Chrome Hairline Orbital Rings
+      const drawRing = (ring: Vec3[], spin: number, alpha: number) => {
         const pr = ring.map((pt) => project(pt, spin));
         ctx.beginPath();
         for (let i = 0; i <= pr.length; i++) {
@@ -198,22 +192,22 @@ export default function Hero3DScene() {
           if (i === 0) ctx.moveTo(p.sx, p.sy);
           else ctx.lineTo(p.sx, p.sy);
         }
-        ctx.strokeStyle = color;
-        ctx.lineWidth = 1.1;
+        ctx.strokeStyle = `rgba(255, 255, 255, ${alpha})`;
+        ctx.lineWidth = 0.85;
         ctx.stroke();
 
-        const idx = Math.floor((elapsed * 18) % pr.length);
+        const idx = Math.floor((elapsed * 16) % pr.length);
         const sat = pr[idx];
         if (sat) {
           ctx.beginPath();
-          ctx.arc(sat.sx, sat.sy, 3.4, 0, Math.PI * 2);
-          ctx.fillStyle = satColor;
+          ctx.arc(sat.sx, sat.sy, 2.8, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(255, 255, 255, 0.95)";
           ctx.fill();
         }
       };
 
-      drawRing(ringA, elapsed * 0.35, "rgba(255, 255, 255, 0.16)", "rgba(255, 255, 255, 0.95)");
-      drawRing(ringB, -elapsed * 0.45, "rgba(56, 189, 248, 0.22)", "rgba(56, 189, 248, 0.98)");
+      drawRing(ringA, elapsed * 0.3, 0.14);
+      drawRing(ringB, -elapsed * 0.38, 0.09);
 
       if (!reducedMotion) {
         animId = requestAnimationFrame(draw);
@@ -234,7 +228,7 @@ export default function Hero3DScene() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 w-full h-full opacity-90"
+      className="pointer-events-none absolute inset-0 w-full h-full opacity-85"
     />
   );
 }

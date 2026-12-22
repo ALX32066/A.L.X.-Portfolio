@@ -178,7 +178,7 @@ export default function InquiryForm() {
       <button
         type="submit"
         disabled={submitting}
-        className="w-full rounded-full bg-gradient-to-r from-[#0284C7] via-[#0EA5E9] to-[#38BDF8] hover:brightness-110 disabled:opacity-50 text-white py-3.5 text-sm font-bold shadow-lg shadow-[#0EA5E9]/25 transition cursor-pointer"
+        className="w-full rounded-full bg-white hover:bg-zinc-200 disabled:opacity-50 text-black py-3.5 text-sm font-bold shadow-lg shadow-white/10 transition cursor-pointer"
       >
         {submitting ? "Sending Request..." : "Request Free Custom Preview →"}
       </button>
