@@ -667,55 +667,60 @@ export default function PortfolioPage() {
                   plan.
                 </p>
 
-                <div className="space-y-3.5 pt-2">
+                <div className="grid grid-cols-3 gap-3.5 pt-3">
+                  {/* WhatsApp Icon Card */}
                   <a
                     href="https://wa.me/94772945838?text=Hi%20Dhananjaya!%20I%27d%20love%20to%20discuss%20an%20AI%20website%20project."
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="card-titanium group flex items-center justify-between rounded-2xl hover:-translate-y-0.5 px-5 py-4"
+                    aria-label="Chat on WhatsApp"
+                    className="card-titanium group flex flex-col items-center justify-center text-center rounded-2xl p-5 hover:-translate-y-1 transition-all duration-300"
                   >
-                    <div>
-                      <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-400">
-                        WhatsApp (Fastest Reply)
-                      </p>
-                      <p className="text-sm font-semibold text-white mt-0.5">+94 77 294 5838</p>
-                    </div>
-                    <span className="text-xs font-bold text-white group-hover:translate-x-1 transition-transform">
-                      Message ↗
+                    <span className="w-11 h-11 rounded-xl bg-white/[0.08] border border-white/15 group-hover:bg-white group-hover:text-black text-white flex items-center justify-center transition-colors duration-300">
+                      <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                      </svg>
+                    </span>
+                    <span className="text-xs font-bold text-white mt-3">WhatsApp</span>
+                    <span className="text-[11px] text-zinc-400 group-hover:text-white mt-0.5 transition">
+                      Chat ↗
                     </span>
                   </a>
 
+                  {/* Email Icon Card */}
                   <a
                     href="mailto:dhananjayadissanayakofficial@gmail.com"
-                    className="card-titanium group flex items-center justify-between rounded-2xl hover:-translate-y-0.5 px-5 py-4"
+                    aria-label="Send Direct Email"
+                    className="card-titanium group flex flex-col items-center justify-center text-center rounded-2xl p-5 hover:-translate-y-1 transition-all duration-300"
                   >
-                    <div className="min-w-0">
-                      <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-400">
-                        Direct Email
-                      </p>
-                      <p className="text-sm font-semibold text-white mt-0.5 truncate">
-                        dhananjayadissanayakofficial@gmail.com
-                      </p>
-                    </div>
-                    <span className="text-xs font-bold text-white shrink-0 ml-2 group-hover:translate-x-1 transition-transform">
-                      Email ↗
+                    <span className="w-11 h-11 rounded-xl bg-white/[0.08] border border-white/15 group-hover:bg-white group-hover:text-black text-white flex items-center justify-center transition-colors duration-300">
+                      <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                        <rect width="20" height="16" x="2" y="4" rx="2" />
+                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                      </svg>
+                    </span>
+                    <span className="text-xs font-bold text-white mt-3">Email</span>
+                    <span className="text-[11px] text-zinc-400 group-hover:text-white mt-0.5 transition">
+                      Mail ↗
                     </span>
                   </a>
 
+                  {/* GitHub Icon Card */}
                   <a
                     href="https://github.com/ALX32066"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="card-titanium group flex items-center justify-between rounded-2xl hover:-translate-y-0.5 px-5 py-4"
+                    aria-label="View GitHub Profile"
+                    className="card-titanium group flex flex-col items-center justify-center text-center rounded-2xl p-5 hover:-translate-y-1 transition-all duration-300"
                   >
-                    <div>
-                      <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-400">
-                        GitHub Engineering
-                      </p>
-                      <p className="text-sm font-semibold text-white mt-0.5">github.com/ALX32066</p>
-                    </div>
-                    <span className="text-xs font-bold text-white group-hover:translate-x-1 transition-transform">
-                      View ↗
+                    <span className="w-11 h-11 rounded-xl bg-white/[0.08] border border-white/15 group-hover:bg-white group-hover:text-black text-white flex items-center justify-center transition-colors duration-300">
+                      <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.07.78 2.16 0 1.56-.01 2.82-.01 3.2 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+                      </svg>
+                    </span>
+                    <span className="text-xs font-bold text-white mt-3">GitHub</span>
+                    <span className="text-[11px] text-zinc-400 group-hover:text-white mt-0.5 transition">
+                      Code ↗
                     </span>
                   </a>
                 </div>
