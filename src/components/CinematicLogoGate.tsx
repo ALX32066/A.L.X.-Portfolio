@@ -7,10 +7,12 @@ interface CinematicLogoGateProps {
 }
 
 /**
- * Scroll-driven 3D Cinematic Vault Opening:
- * - Starts on pure #000000 black with the large metallic A.L.X. logo centered.
- * - As the visitor scrolls, the left and right wings of the A.L.X. logo split apart
- *   in 3D perspective like vault doors swinging open, revealing the live website zooming forward.
+ * Studio-Grade 3-Piece 3D Metallic A.L.X. Logo Opening:
+ * - Precision faceted chrome/titanium vector geometry matching the official A.L.X. emblem
+ * - Left Wing glides left & swings in 3D perspective
+ * - Right Wing glides right & swings in 3D perspective
+ * - Center Peak drops smoothly downward & recedes into depth
+ * - Pure black cinema backdrop blends open radially (zero harsh vertical image crop!)
  */
 export default function CinematicLogoGate({ children }: CinematicLogoGateProps) {
   const trackRef = useRef<HTMLDivElement>(null);
@@ -61,31 +63,41 @@ export default function CinematicLogoGate({ children }: CinematicLogoGateProps) 
     setSkipped(true);
   };
 
-  // Smooth cubic ease-out curve for cinematic acceleration
   const p = skipped ? 1 : progress;
-  const eased = 1 - Math.pow(1 - p, 2.4);
+  // Silky cinematic cubic ease
+  const eased = 1 - Math.pow(1 - p, 2.3);
 
-  // Door open values
-  const slidePercent = eased * 112; // swings completely off-screen
-  const doorRotateY = eased * 34; // 3D door perspective swing
-  const logoZoom = 1 + eased * 0.42;
-  const gateOpacity = p >= 0.96 ? Math.max(0, (1 - p) / 0.04) : 1;
+  // 1. Center small chevron drops downward & sinks inward first (0 -> 0.7)
+  const centerP = Math.min(1, p / 0.72);
+  const centerEased = 1 - Math.pow(1 - centerP, 2.2);
+  const centerY = centerEased * 155;
+  const centerScale = 1 - centerEased * 0.32;
+  const centerRotateX = centerEased * 42;
+  const centerOpacity = Math.max(0, 1 - centerEased * 1.15);
 
-  // Vertical titanium seam glow peaks right as the two wings crack apart
-  const seamOpacity = Math.sin(Math.min(1, p * 1.45) * Math.PI) * 0.9;
+  // 2. Left & Right metallic wings glide outward in 3D space like stealth doors (0.05 -> 1.0)
+  const wingP = Math.max(0, Math.min(1, (p - 0.04) / 0.92));
+  const wingEased = 1 - Math.pow(1 - wingP, 2.4);
+  const wingSlideX = wingEased * 340; // px outward
+  const wingRotateY = wingEased * 38; // 3D outward swing
+  const wingScale = 1 + wingEased * 0.45;
+  const wingOpacity = Math.max(0, 1 - Math.max(0, (wingP - 0.62) / 0.38));
 
-  // Underlying Hero zooms forward from cinematic depth as the doors part
-  const heroScale = 0.88 + eased * 0.12;
-  const heroBlur = Math.max(0, (1 - eased * 1.25) * 10);
-  const heroOpacity = Math.min(1, 0.12 + eased * 0.98);
+  // 3. Soft radial aperture blend dissolving the pure black cinema veil organically
+  const veilOpacity = Math.max(0, 1 - Math.pow(eased, 1.35));
+  const apertureGlow = Math.sin(Math.min(1, p * 1.35) * Math.PI) * 0.42;
 
-  const isFullyOpen = p >= 0.98;
+  // 4. Website smoothly zooms forward out of atmospheric depth into crisp focus
+  const heroScale = 0.89 + eased * 0.11;
+  const heroBlur = Math.max(0, (1 - eased * 1.2) * 10);
+  const heroOpacity = Math.min(1, 0.08 + eased * 1.05);
+
+  const isFullyOpen = p >= 0.985;
 
   return (
     <div ref={trackRef} className="relative h-[220vh] bg-black">
-      {/* Sticky Full-Viewport Cinema Stage */}
       <div className="sticky top-0 h-screen w-full overflow-hidden bg-black">
-        {/* LAYER 1: Actual Hero Website Zooming Forward Behind the Doors */}
+        {/* LAYER 1: Live A.L.X. Hero Website Emerging Through the Parting Emblem */}
         <div
           style={{
             transform: `scale(${heroScale.toFixed(4)})`,
@@ -97,87 +109,142 @@ export default function CinematicLogoGate({ children }: CinematicLogoGateProps) 
           {children}
         </div>
 
-        {/* LAYER 2: 3D Cinematic Split-Wing Logo Doors */}
+        {/* LAYER 2: Blended Pure-Black Cinema Veil + 3-Piece 3D Metallic A.L.X. Logo */}
         {!isFullyOpen && (
           <div
-            style={{
-              opacity: gateOpacity,
-              perspective: "1400px",
-              perspectiveOrigin: "50% 50%",
-            }}
-            className={`absolute inset-0 z-50 overflow-hidden ${
-              p > 0.85 ? "pointer-events-none" : "pointer-events-auto"
+            className={`absolute inset-0 z-50 flex items-center justify-center overflow-hidden ${
+              p > 0.8 ? "pointer-events-none" : "pointer-events-auto"
             }`}
           >
-            {/* LEFT BLACK VAULT DOOR + LEFT WING OF A.L.X. LOGO */}
-            <div
-              style={{
-                transform: `translate3d(-${slidePercent.toFixed(2)}%, 0, 0) rotateY(${doorRotateY.toFixed(2)}deg)`,
-                transformOrigin: "left center",
-              }}
-              className="absolute inset-y-0 left-0 w-1/2 bg-black border-r border-white/[0.08] overflow-hidden will-change-transform shadow-[20px_0_60px_rgba(0,0,0,0.95)]"
-            >
-              {/* Subtle metallic vertical sheen on inner door edge */}
-              <div className="absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-white/[0.05] to-transparent pointer-events-none" />
-
-              {/* Left half of the giant centered A.L.X. logo */}
-              <div
-                style={{
-                  transform: `translateY(-50%) scale(${logoZoom.toFixed(3)})`,
-                }}
-                className="absolute top-1/2 right-0 w-[260px] h-[260px] sm:w-[340px] sm:h-[340px] translate-x-1/2 pointer-events-none select-none will-change-transform"
-              >
-                <img
-                  src="/images/alx-mark.png"
-                  alt=""
-                  aria-hidden="true"
-                  style={{ clipPath: "inset(0 50% 0 0)" }}
-                  className="w-full h-full object-contain drop-shadow-[0_0_45px_rgba(255,255,255,0.22)]"
-                />
-              </div>
-            </div>
-
-            {/* RIGHT BLACK VAULT DOOR + RIGHT WING OF A.L.X. LOGO */}
-            <div
-              style={{
-                transform: `translate3d(${slidePercent.toFixed(2)}%, 0, 0) rotateY(-${doorRotateY.toFixed(2)}deg)`,
-                transformOrigin: "right center",
-              }}
-              className="absolute inset-y-0 right-0 w-1/2 bg-black border-l border-white/[0.08] overflow-hidden will-change-transform shadow-[-20px_0_60px_rgba(0,0,0,0.95)]"
-            >
-              {/* Subtle metallic vertical sheen on inner door edge */}
-              <div className="absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-white/[0.05] to-transparent pointer-events-none" />
-
-              {/* Right half of the giant centered A.L.X. logo */}
-              <div
-                style={{
-                  transform: `translateY(-50%) scale(${logoZoom.toFixed(3)})`,
-                }}
-                className="absolute top-1/2 left-0 w-[260px] h-[260px] sm:w-[340px] sm:h-[340px] -translate-x-1/2 pointer-events-none select-none will-change-transform"
-              >
-                <img
-                  src="/images/alx-mark.png"
-                  alt=""
-                  aria-hidden="true"
-                  style={{ clipPath: "inset(0 0 0 50%)" }}
-                  className="w-full h-full object-contain drop-shadow-[0_0_45px_rgba(255,255,255,0.22)]"
-                />
-              </div>
-            </div>
-
-            {/* Luminous Center Seam Light Flare as the Wings Crack Open */}
+            {/* Softly Blending Black Cinema Backdrop (No harsh split seam!) */}
             <div
               aria-hidden="true"
-              style={{ opacity: seamOpacity }}
-              className="pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 w-[3px] bg-gradient-to-b from-transparent via-white to-transparent shadow-[0_0_32px_6px_rgba(255,255,255,0.55)]"
+              style={{ opacity: veilOpacity }}
+              className="absolute inset-0 bg-black will-change-opacity"
             />
 
-            {/* Minimal Cinematic Brand Wordmark + Scroll Prompt (Fades out quickly as you scroll) */}
+            {/* Soft Studio Light Bloom Expanding from Center as Logo Parts */}
             <div
-              style={{ opacity: Math.max(0, 1 - p * 4.2) }}
+              aria-hidden="true"
+              style={{
+                opacity: apertureGlow,
+                transform: `scale(${(0.75 + eased * 1.1).toFixed(3)})`,
+              }}
+              className="pointer-events-none absolute w-[520px] h-[520px] rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.28)_0%,rgba(226,232,240,0.08)_40%,transparent_72%)] blur-2xl will-change-transform"
+            />
+
+            {/* 3D Perspective Stage Holding the 3 Separate Sculpted Metallic Pieces */}
+            <div
+              style={{
+                perspective: "1200px",
+                perspectiveOrigin: "50% 50%",
+              }}
+              className="relative w-[270px] h-[270px] sm:w-[350px] sm:h-[350px] select-none pointer-events-none"
+            >
+              {/* PIECE 1: LEFT METALLIC WING */}
+              <div
+                style={{
+                  transform: `translate3d(-${wingSlideX.toFixed(1)}px, 0, ${(wingEased * 120).toFixed(1)}px) rotateY(${wingRotateY.toFixed(2)}deg) scale(${wingScale.toFixed(3)})`,
+                  opacity: wingOpacity,
+                  transformOrigin: "30% 50%",
+                }}
+                className="absolute inset-0 will-change-transform"
+              >
+                <svg
+                  viewBox="0 0 240 240"
+                  fill="none"
+                  className="w-full h-full drop-shadow-[0_18px_40px_rgba(255,255,255,0.16)]"
+                >
+                  <defs>
+                    <linearGradient id="alx-left-bright" x1="112" y1="22" x2="26" y2="212" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stopColor="#FFFFFF" />
+                      <stop offset="45%" stopColor="#E4E8F0" />
+                      <stop offset="100%" stopColor="#FFFFFF" />
+                    </linearGradient>
+                    <linearGradient id="alx-left-shade" x1="112" y1="22" x2="72" y2="195" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stopColor="#94A3B8" />
+                      <stop offset="55%" stopColor="#64748B" />
+                      <stop offset="100%" stopColor="#475569" />
+                    </linearGradient>
+                  </defs>
+                  {/* Outer bright polished facet */}
+                  <polygon points="113,22 26,210 66,192 98,118" fill="url(#alx-left-bright)" />
+                  {/* Inner brushed titanium bevel */}
+                  <polygon points="113,22 98,118 66,192 74,186 113,104" fill="url(#alx-left-shade)" />
+                </svg>
+              </div>
+
+              {/* PIECE 2: RIGHT METALLIC WING */}
+              <div
+                style={{
+                  transform: `translate3d(${wingSlideX.toFixed(1)}px, 0, ${(wingEased * 120).toFixed(1)}px) rotateY(-${wingRotateY.toFixed(2)}deg) scale(${wingScale.toFixed(3)})`,
+                  opacity: wingOpacity,
+                  transformOrigin: "70% 50%",
+                }}
+                className="absolute inset-0 will-change-transform"
+              >
+                <svg
+                  viewBox="0 0 240 240"
+                  fill="none"
+                  className="w-full h-full drop-shadow-[0_18px_40px_rgba(255,255,255,0.16)]"
+                >
+                  <defs>
+                    <linearGradient id="alx-right-bright" x1="127" y1="22" x2="178" y2="195" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stopColor="#FFFFFF" />
+                      <stop offset="60%" stopColor="#E2E8F0" />
+                      <stop offset="100%" stopColor="#CBD5E1" />
+                    </linearGradient>
+                    <linearGradient id="alx-right-shade" x1="127" y1="22" x2="214" y2="210" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stopColor="#CBD5E1" />
+                      <stop offset="55%" stopColor="#8896AB" />
+                      <stop offset="100%" stopColor="#526075" />
+                    </linearGradient>
+                  </defs>
+                  {/* Outer shaded brushed facet */}
+                  <polygon points="127,22 214,210 174,192 142,118" fill="url(#alx-right-shade)" />
+                  {/* Inner bright specular edge */}
+                  <polygon points="127,22 142,118 174,192 166,186 127,104" fill="url(#alx-right-bright)" />
+                </svg>
+              </div>
+
+              {/* PIECE 3: CENTER LOWER CHEVRON / PEAK (Drops Downward & Sinks Inward!) */}
+              <div
+                style={{
+                  transform: `translate3d(0, ${centerY.toFixed(1)}px, -${(centerEased * 180).toFixed(1)}px) rotateX(${centerRotateX.toFixed(2)}deg) scale(${centerScale.toFixed(3)})`,
+                  opacity: centerOpacity,
+                  transformOrigin: "50% 72%",
+                }}
+                className="absolute inset-0 will-change-transform"
+              >
+                <svg
+                  viewBox="0 0 240 240"
+                  fill="none"
+                  className="w-full h-full drop-shadow-[0_12px_28px_rgba(255,255,255,0.18)]"
+                >
+                  <defs>
+                    <linearGradient id="alx-center-left" x1="120" y1="122" x2="82" y2="210" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stopColor="#FFFFFF" />
+                      <stop offset="100%" stopColor="#CBD5E1" />
+                    </linearGradient>
+                    <linearGradient id="alx-center-right" x1="120" y1="122" x2="158" y2="210" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stopColor="#94A3B8" />
+                      <stop offset="100%" stopColor="#64748B" />
+                    </linearGradient>
+                  </defs>
+                  {/* Left lit face of center peak */}
+                  <polygon points="120,122 83,210 120,190" fill="url(#alx-center-left)" />
+                  {/* Right shaded face of center peak */}
+                  <polygon points="120,122 157,210 120,190" fill="url(#alx-center-right)" />
+                </svg>
+              </div>
+            </div>
+
+            {/* Brand Wordmark + Scroll Prompt */}
+            <div
+              style={{ opacity: Math.max(0, 1 - p * 4.5) }}
               className="pointer-events-none absolute inset-x-0 bottom-12 flex flex-col items-center gap-4 text-center"
             >
-              <p className="font-mono text-xs sm:text-sm font-bold tracking-[0.45em] text-white/90 pl-[0.45em]">
+              <p className="font-mono text-xs sm:text-sm font-bold tracking-[0.48em] text-white/90 pl-[0.48em]">
                 A.L.X. DIGITAL
               </p>
               <div className="flex flex-col items-center gap-2 text-[10px] font-mono uppercase tracking-[0.26em] text-zinc-400">
