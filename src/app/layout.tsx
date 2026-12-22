@@ -29,14 +29,14 @@ export const metadata: Metadata = {
     title: "A.L.X. Digital — AI Websites & 24/7 Booking Automation",
     description:
       "We build AI-powered web applications and 24/7 AI receptionists that capture leads and book clients while you sleep.",
-    images: [{ url: "/images/lumina-preview.jpg", width: 1200, height: 675, alt: "A.L.X. Digital Showcase" }],
+    images: [{ url: "/images/lumina-live-screenshot.png", width: 1200, height: 675, alt: "A.L.X. Digital Showcase" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "A.L.X. Digital | AI Web Engineering & Automations",
     description:
       "High-converting Next.js web apps, custom AI receptionists, and Supabase-backed client portals.",
-    images: ["/images/lumina-preview.jpg"],
+    images: ["/images/lumina-live-screenshot.png"],
   },
 };
 

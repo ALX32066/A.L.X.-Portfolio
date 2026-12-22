@@ -280,31 +280,31 @@ export default function PortfolioPage() {
                   <div className="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-center bg-gradient-to-b from-white/[0.03] to-black border-b lg:border-b-0 lg:border-r border-white/[0.08]">
                     <div className="relative rounded-2xl overflow-hidden border border-white/[0.12] bg-black shadow-2xl">
                       <div className="flex items-center gap-2 px-4 py-2.5 bg-[#0D0D0F] border-b border-white/[0.08]">
-                        <span className="w-2.5 h-2.5 rounded-full bg-zinc-700" />
-                        <span className="w-2.5 h-2.5 rounded-full bg-zinc-700" />
-                        <span className="w-2.5 h-2.5 rounded-full bg-zinc-700" />
+                        <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F56]" />
+                        <span className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]" />
+                        <span className="w-2.5 h-2.5 rounded-full bg-[#27C93F]" />
                         <span className="ml-2 flex-1 rounded-md bg-white/[0.04] px-3 py-1 font-mono text-[10px] text-zinc-400 truncate">
                           lumina-dental-drab-eight.vercel.app
                         </span>
                       </div>
 
-                      <div className="relative h-[260px] sm:h-[340px]">
+                      <div className="relative aspect-[16/10] w-full bg-[#075985]">
                         <Image
-                          src="/images/lumina-preview.jpg"
-                          alt="Lumina Dental Studio live production website preview"
+                          src="/images/lumina-live-screenshot.png"
+                          alt="Lumina Dental Studio live production website screenshot"
                           fill
                           priority
                           sizes="(max-width: 1024px) 100vw, 48vw"
-                          className="object-cover"
+                          className="object-cover object-top"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent" />
+                        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
 
-                        <div className="animate-float-slow absolute bottom-4 left-4 right-4 rounded-xl bg-black/85 backdrop-blur-xl border border-white/[0.14] px-4 py-3 flex items-center justify-between gap-3">
+                        <div className="animate-float-slow absolute bottom-3 left-3 right-3 rounded-xl bg-black/85 backdrop-blur-xl border border-white/[0.14] px-3.5 py-2.5 flex items-center justify-between gap-3">
                           <div>
-                            <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-400">
+                            <p className="font-mono text-[9px] uppercase tracking-widest text-zinc-400">
                               Live Pipeline
                             </p>
-                            <p className="text-xs font-semibold text-white mt-0.5">
+                            <p className="text-[11px] font-semibold text-white mt-0.5">
                               A.L.X. AI Engine → Supabase Postgres → /staff
                             </p>
                           </div>
