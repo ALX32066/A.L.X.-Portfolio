@@ -48,10 +48,10 @@ const SCHEMA_JSON_LD = {
   founder: {
     "@type": "Person",
     name: "Dhananjaya Dissanayake",
-    email: "dhananjayadissanayakofficial@gmail.com",
+    email: "dhananjayadissanayakeofficial@gmail.com",
     sameAs: ["https://github.com/ALX32066"],
   },
-  email: "dhananjayadissanayakofficial@gmail.com",
+  email: "dhananjayadissanayakeofficial@gmail.com",
   telephone: "+94772945838",
   priceRange: "$$",
 };

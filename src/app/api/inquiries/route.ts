@@ -54,7 +54,7 @@ async function sendResendAlert(record: {
   message: string;
 }) {
   const apiKey = process.env.RESEND_API_KEY;
-  const toEmail = process.env.NOTIFY_EMAIL || "dhananjayadissanayakofficial@gmail.com";
+  const toEmail = process.env.NOTIFY_EMAIL || "dhananjayadissanayakeofficial@gmail.com";
   if (!apiKey) return { emailed: false };
 
   try {

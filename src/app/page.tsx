@@ -689,7 +689,7 @@ export default function PortfolioPage() {
 
                   {/* Email Icon Card */}
                   <a
-                    href="mailto:dhananjayadissanayakofficial@gmail.com"
+                    href="mailto:dhananjayadissanayakeofficial@gmail.com"
                     aria-label="Send Direct Email"
                     className="card-titanium group flex flex-col items-center justify-center text-center rounded-2xl p-5 hover:-translate-y-1 transition-all duration-300"
                   >
