@@ -253,27 +253,28 @@ export default function PortfolioPage() {
         </section>
 
         {/* FEATURED CASE STUDY — ARCHITECTURAL BENTO SHOWCASE */}
-        <section id="work" className="py-28 bg-black">
-          <div className="max-w-6xl mx-auto px-5 sm:px-8">
+        <section id="work" className="relative py-28 bg-black overflow-hidden">
+          <div className="pointer-events-none absolute top-24 left-1/2 -translate-x-1/2 w-[720px] h-[300px] rounded-full bg-white/[0.04] blur-[120px]" />
+          <div className="relative max-w-6xl mx-auto px-5 sm:px-8">
             <Reveal3D className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-zinc-500">
+                <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-zinc-400">
                   Selected Production Work
                 </p>
                 <h2 className="text-3xl sm:text-5xl font-bold tracking-[-0.03em] text-white mt-2">
                   Lumina Dental Studio
                 </h2>
               </div>
-              <span className="inline-flex items-center gap-2 rounded-full bg-white/[0.04] border border-white/[0.1] px-4 py-1.5 text-xs font-medium text-zinc-300 w-fit">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+              <span className="inline-flex items-center gap-2 rounded-full bg-[#141418] border border-white/20 px-4 py-1.5 text-xs font-semibold text-zinc-200 w-fit shadow-lg">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                 Live Production • Vercel + Supabase
               </span>
             </Reveal3D>
 
-            <Reveal3D delay={100}>
+            <Reveal3D direction="scale" delay={100}>
               <Tilt3DCard
-                maxTilt={3}
-                className="rounded-3xl overflow-hidden bg-[#08080A] border border-white/[0.1] shadow-[0_30px_100px_-20px_rgba(255,255,255,0.06)]"
+                maxTilt={3.5}
+                className="card-titanium-featured rounded-3xl overflow-hidden"
               >
                 <div className="grid grid-cols-1 lg:grid-cols-12">
                   {/* Left: Matte Black Browser Showcase */}
@@ -380,10 +381,10 @@ export default function PortfolioPage() {
         </section>
 
         {/* CONTRAST BAND: STATIC BROCHURE VS A.L.X. SYSTEM */}
-        <section id="why-alx" className="py-24 border-t border-white/[0.08] bg-[#040405]">
+        <section id="why-alx" className="py-24 border-t border-white/[0.1] bg-[#040406]">
           <div className="max-w-6xl mx-auto px-5 sm:px-8">
             <Reveal3D className="max-w-2xl mb-14">
-              <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-zinc-500">
+              <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-zinc-400">
                 The Conversion Gap
               </p>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-white mt-2">
@@ -391,57 +392,61 @@ export default function PortfolioPage() {
               </h2>
             </Reveal3D>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-white/[0.08] rounded-3xl overflow-hidden border border-white/[0.08]">
-              <div className="bg-[#070709] p-8 sm:p-10 space-y-5">
-                <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500">
-                  01 — Outdated Static Site
-                </span>
-                <h3 className="text-2xl font-bold text-zinc-400">Silent Lead Leakage</h3>
-                <ul className="space-y-3.5 text-sm text-zinc-500">
-                  <li className="flex items-start gap-3">
-                    <span>—</span>
-                    <span>Visitors after 6 PM only see &ldquo;Call us during office hours.&rdquo;</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span>—</span>
-                    <span>Contact forms sit unread while high-value clients book competitors.</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span>—</span>
-                    <span>Slow bloated templates with poor mobile speed and weak SEO.</span>
-                  </li>
-                </ul>
-              </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <Reveal3D direction="left">
+                <div className="h-full rounded-3xl bg-gradient-to-b from-[#131115] to-[#0A090B] border border-rose-500/25 shadow-[inset_0_1px_0_0_rgba(244,63,94,0.2)] p-8 sm:p-10 space-y-5">
+                  <span className="inline-flex items-center gap-2 rounded-full bg-rose-500/10 border border-rose-500/25 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.16em] text-rose-300">
+                    01 — Outdated Static Site
+                  </span>
+                  <h3 className="text-2xl font-bold text-zinc-200">Silent Lead Leakage</h3>
+                  <ul className="space-y-3.5 text-sm text-zinc-400">
+                    <li className="flex items-start gap-3">
+                      <span className="text-rose-400 font-bold">✕</span>
+                      <span>Visitors after 6 PM only see &ldquo;Call us during office hours.&rdquo;</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <span className="text-rose-400 font-bold">✕</span>
+                      <span>Contact forms sit unread while high-value clients book competitors.</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <span className="text-rose-400 font-bold">✕</span>
+                      <span>Slow bloated templates with poor mobile speed and weak SEO.</span>
+                    </li>
+                  </ul>
+                </div>
+              </Reveal3D>
 
-              <Tilt3DCard className="bg-[#0B0B0D] p-8 sm:p-10 space-y-5">
-                <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-white">
-                  02 — A.L.X. AI System
-                </span>
-                <h3 className="text-2xl font-bold text-white">24/7 Automated Revenue</h3>
-                <ul className="space-y-3.5 text-sm text-zinc-300">
-                  <li className="flex items-start gap-3">
-                    <span className="text-white font-bold">✓</span>
-                    <span>Custom AI Concierge answers pricing &amp; FAQ questions in 1.2 seconds.</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-white font-bold">✓</span>
-                    <span>Confirmed bookings write directly into your private Supabase staff portal.</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-white font-bold">✓</span>
-                    <span>Sub-2s Next.js Edge speed, AVIF media, and audited production security.</span>
-                  </li>
-                </ul>
-              </Tilt3DCard>
+              <Reveal3D direction="right" delay={100}>
+                <Tilt3DCard className="card-titanium-featured h-full rounded-3xl p-8 sm:p-10 space-y-5">
+                  <span className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/25 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.16em] text-white">
+                    02 — A.L.X. AI System
+                  </span>
+                  <h3 className="text-2xl font-bold text-white">24/7 Automated Revenue</h3>
+                  <ul className="space-y-3.5 text-sm text-zinc-200">
+                    <li className="flex items-start gap-3">
+                      <span className="text-emerald-400 font-bold">✓</span>
+                      <span>Custom AI Concierge answers pricing &amp; FAQ questions in 1.2 seconds.</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <span className="text-emerald-400 font-bold">✓</span>
+                      <span>Confirmed bookings write directly into your private Supabase staff portal.</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <span className="text-emerald-400 font-bold">✓</span>
+                      <span>Sub-2s Next.js Edge speed, AVIF media, and audited production security.</span>
+                    </li>
+                  </ul>
+                </Tilt3DCard>
+              </Reveal3D>
             </div>
           </div>
         </section>
 
-        {/* CAPABILITIES — BENTO HAIRLINE GRID */}
-        <section id="services" className="py-28 border-t border-white/[0.08] bg-black">
+        {/* CAPABILITIES — CLEARLY SEPARATED TITANIUM 3D CARDS */}
+        <section id="services" className="py-28 border-t border-white/[0.1] bg-black">
           <div className="max-w-6xl mx-auto px-5 sm:px-8">
             <Reveal3D className="max-w-2xl mb-14">
-              <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-zinc-500">
+              <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-zinc-400">
                 Capabilities
               </p>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-white mt-2">
@@ -451,20 +456,29 @@ export default function PortfolioPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {SERVICES.map((svc, idx) => (
-                <Reveal3D key={svc.number} delay={idx * 90}>
-                  <Tilt3DCard className="h-full rounded-3xl bg-[#08080A] border border-white/[0.1] hover:border-white/[0.25] p-8 flex flex-col justify-between transition">
+                <Reveal3D
+                  key={svc.number}
+                  delay={idx * 120}
+                  direction={idx === 0 ? "left" : idx === 2 ? "right" : "up"}
+                >
+                  <Tilt3DCard className="card-titanium group h-full rounded-3xl p-8 flex flex-col justify-between">
                     <div>
-                      <span className="font-mono text-xs text-zinc-500">{svc.number}</span>
-                      <h3 className="text-xl font-bold text-white mt-4">{svc.title}</h3>
-                      <p className="text-sm text-zinc-400 mt-3 leading-relaxed">
+                      <div className="flex items-center justify-between">
+                        <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white/[0.08] border border-white/20 font-mono text-xs font-bold text-white group-hover:bg-white group-hover:text-black transition-colors duration-300">
+                          {svc.number}
+                        </span>
+                        <span className="w-2 h-2 rounded-full bg-white/25 group-hover:bg-white transition-colors" />
+                      </div>
+                      <h3 className="text-xl font-bold text-white mt-5">{svc.title}</h3>
+                      <p className="text-sm text-zinc-300/85 mt-3 leading-relaxed">
                         {svc.description}
                       </p>
                     </div>
-                    <div className="mt-7 pt-5 border-t border-white/[0.08] flex flex-wrap gap-2">
+                    <div className="mt-7 pt-5 border-t border-white/[0.12] flex flex-wrap gap-2">
                       {svc.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="rounded-full bg-white/[0.04] border border-white/[0.08] px-3 py-1 font-mono text-[10px] text-zinc-300"
+                          className="rounded-full bg-white/[0.07] border border-white/[0.14] px-3 py-1 font-mono text-[10px] text-zinc-200"
                         >
                           {tag}
                         </span>
@@ -477,11 +491,11 @@ export default function PortfolioPage() {
           </div>
         </section>
 
-        {/* 7-DAY LAUNCH PROCESS */}
-        <section id="process" className="py-24 border-t border-white/[0.08] bg-[#040405]">
+        {/* 7-DAY LAUNCH PROCESS WITH ANIMATED TIMELINE BEAM */}
+        <section id="process" className="py-24 border-t border-white/[0.1] bg-[#040406]">
           <div className="max-w-6xl mx-auto px-5 sm:px-8">
             <Reveal3D className="max-w-2xl mb-14">
-              <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-zinc-500">
+              <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-zinc-400">
                 Delivery Timeline
               </p>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-white mt-2">
@@ -489,25 +503,38 @@ export default function PortfolioPage() {
               </h2>
             </Reveal3D>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="relative grid grid-cols-1 md:grid-cols-3 gap-6">
+              {/* Horizontal Metallic Timeline Connector on Desktop */}
+              <div
+                aria-hidden="true"
+                className="hidden md:block absolute top-11 left-12 right-12 h-px bg-gradient-to-r from-white/10 via-white/35 to-white/10"
+              />
               {PROCESS_STEPS.map((p, idx) => (
-                <Reveal3D key={p.step} delay={idx * 100}>
-                  <div className="h-full rounded-3xl bg-[#08080A] border border-white/[0.08] hover:border-white/[0.2] p-8 space-y-3 transition">
-                    <span className="font-mono text-xs text-zinc-400">{p.step}</span>
+                <Reveal3D key={p.step} delay={idx * 130} direction="up">
+                  <Tilt3DCard
+                    maxTilt={4}
+                    className="card-titanium group relative h-full rounded-3xl p-8 space-y-4"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="inline-flex items-center gap-2 rounded-full bg-white/[0.08] border border-white/20 px-3.5 py-1 font-mono text-xs font-semibold text-white">
+                        <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+                        {p.step}
+                      </span>
+                    </div>
                     <h3 className="text-lg font-bold text-white">{p.title}</h3>
-                    <p className="text-sm text-zinc-400 leading-relaxed">{p.detail}</p>
-                  </div>
+                    <p className="text-sm text-zinc-300/85 leading-relaxed">{p.detail}</p>
+                  </Tilt3DCard>
                 </Reveal3D>
               ))}
             </div>
           </div>
         </section>
 
-        {/* TRANSPARENT PRICING */}
-        <section id="pricing" className="py-28 border-t border-white/[0.08] bg-black">
+        {/* TRANSPARENT PRICING — HIGH-SEPARATION TITANIUM CARDS */}
+        <section id="pricing" className="py-28 border-t border-white/[0.1] bg-black">
           <div className="max-w-6xl mx-auto px-5 sm:px-8">
             <Reveal3D className="text-center max-w-2xl mx-auto mb-14">
-              <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-zinc-500">
+              <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-zinc-400">
                 Investment
               </p>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-white mt-2">
@@ -515,21 +542,25 @@ export default function PortfolioPage() {
               </h2>
             </Reveal3D>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
               {PRICING.map((plan, idx) => (
-                <Reveal3D key={plan.name} delay={idx * 90}>
+                <Reveal3D
+                  key={plan.name}
+                  delay={idx * 110}
+                  direction={plan.featured ? "scale" : idx === 0 ? "left" : "right"}
+                >
                   <Tilt3DCard
-                    className={`h-full rounded-3xl p-8 flex flex-col justify-between border transition ${
+                    className={`h-full rounded-3xl p-8 flex flex-col justify-between ${
                       plan.featured
-                        ? "bg-gradient-to-b from-[#141417] to-[#08080A] border-white/35 shadow-[0_24px_80px_-20px_rgba(255,255,255,0.12)]"
-                        : "bg-[#08080A] border-white/[0.09] hover:border-white/20"
+                        ? "card-titanium-featured md:-translate-y-2"
+                        : "card-titanium"
                     }`}
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2">
                         <h3 className="text-base font-bold text-white">{plan.name}</h3>
                         {plan.featured && (
-                          <span className="rounded-full bg-white text-black px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider">
+                          <span className="rounded-full bg-white text-black px-3 py-0.5 text-[10px] font-extrabold uppercase tracking-wider shadow-md">
                             Recommended
                           </span>
                         )}
@@ -538,16 +569,18 @@ export default function PortfolioPage() {
                         <span className="text-4xl font-bold tracking-tight text-white">
                           {plan.price}
                         </span>
-                        <span className="text-xs text-zinc-500">{plan.cadence}</span>
+                        <span className="text-xs text-zinc-400">{plan.cadence}</span>
                       </div>
-                      <p className="text-xs text-zinc-400 mt-3 leading-relaxed">
+                      <p className="text-xs text-zinc-300/85 mt-3 leading-relaxed">
                         {plan.description}
                       </p>
 
-                      <ul className="mt-7 space-y-3 text-xs text-zinc-300">
+                      <ul className="mt-7 pt-6 border-t border-white/[0.1] space-y-3 text-xs text-zinc-200">
                         {plan.features.map((f) => (
                           <li key={f} className="flex items-center gap-2.5">
-                            <span className="text-white font-bold">✓</span>
+                            <span className="w-4 h-4 rounded-full bg-white/10 text-white flex items-center justify-center text-[10px] font-bold shrink-0">
+                              ✓
+                            </span>
                             <span>{f}</span>
                           </li>
                         ))}
@@ -558,8 +591,8 @@ export default function PortfolioPage() {
                       href="#contact"
                       className={`mt-8 block text-center rounded-full py-3.5 text-xs font-bold transition ${
                         plan.featured
-                          ? "btn-shimmer bg-white hover:bg-zinc-200 text-black"
-                          : "bg-white/[0.05] hover:bg-white/[0.12] border border-white/[0.12] text-white"
+                          ? "btn-shimmer bg-white hover:bg-zinc-200 text-black shadow-lg shadow-white/20"
+                          : "bg-white/[0.08] hover:bg-white hover:text-black border border-white/20 text-white"
                       }`}
                     >
                       Get Started →
@@ -572,72 +605,78 @@ export default function PortfolioPage() {
         </section>
 
         {/* FOUNDER & CONTACT */}
-        <section id="contact" className="py-28 border-t border-white/[0.08] bg-[#040405]">
+        <section id="contact" className="py-28 border-t border-white/[0.1] bg-[#040406]">
           <div className="max-w-6xl mx-auto px-5 sm:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-              <Reveal3D className="lg:col-span-5 space-y-6">
-                <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-zinc-500">
+              <Reveal3D direction="left" className="lg:col-span-5 space-y-6">
+                <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-zinc-400">
                   Start Your Project
                 </p>
                 <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-white leading-tight">
                   Turn your website into a 24/7 booking machine.
                 </h2>
-                <p className="text-sm text-zinc-400 leading-relaxed">
+                <p className="text-sm text-zinc-300/85 leading-relaxed">
                   Hi, I&apos;m <strong className="text-white">Dhananjaya Dissanayake</strong>,
                   founder of <strong className="text-white">A.L.X. Digital</strong>. Send your
                   website or idea and I&apos;ll reply within 12 hours with a tailored prototype
                   plan.
                 </p>
 
-                <div className="space-y-3 pt-2">
+                <div className="space-y-3.5 pt-2">
                   <a
                     href="https://wa.me/94772945838?text=Hi%20Dhananjaya!%20I%27d%20love%20to%20discuss%20an%20AI%20website%20project."
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between rounded-2xl bg-[#0A0A0C] border border-white/[0.1] hover:border-white/30 hover:-translate-y-0.5 px-5 py-4 transition"
+                    className="card-titanium group flex items-center justify-between rounded-2xl hover:-translate-y-0.5 px-5 py-4"
                   >
                     <div>
-                      <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500">
+                      <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-400">
                         WhatsApp (Fastest Reply)
                       </p>
                       <p className="text-sm font-semibold text-white mt-0.5">+94 77 294 5838</p>
                     </div>
-                    <span className="text-xs font-bold text-white">Message ↗</span>
+                    <span className="text-xs font-bold text-white group-hover:translate-x-1 transition-transform">
+                      Message ↗
+                    </span>
                   </a>
 
                   <a
                     href="mailto:dhananjayadissanayakofficial@gmail.com"
-                    className="flex items-center justify-between rounded-2xl bg-[#0A0A0C] border border-white/[0.1] hover:border-white/30 hover:-translate-y-0.5 px-5 py-4 transition"
+                    className="card-titanium group flex items-center justify-between rounded-2xl hover:-translate-y-0.5 px-5 py-4"
                   >
                     <div className="min-w-0">
-                      <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500">
+                      <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-400">
                         Direct Email
                       </p>
                       <p className="text-sm font-semibold text-white mt-0.5 truncate">
                         dhananjayadissanayakofficial@gmail.com
                       </p>
                     </div>
-                    <span className="text-xs font-bold text-white shrink-0 ml-2">Email ↗</span>
+                    <span className="text-xs font-bold text-white shrink-0 ml-2 group-hover:translate-x-1 transition-transform">
+                      Email ↗
+                    </span>
                   </a>
 
                   <a
                     href="https://github.com/ALX32066"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between rounded-2xl bg-[#0A0A0C] border border-white/[0.1] hover:border-white/30 hover:-translate-y-0.5 px-5 py-4 transition"
+                    className="card-titanium group flex items-center justify-between rounded-2xl hover:-translate-y-0.5 px-5 py-4"
                   >
                     <div>
-                      <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500">
+                      <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-400">
                         GitHub Engineering
                       </p>
                       <p className="text-sm font-semibold text-white mt-0.5">github.com/ALX32066</p>
                     </div>
-                    <span className="text-xs font-bold text-white">View ↗</span>
+                    <span className="text-xs font-bold text-white group-hover:translate-x-1 transition-transform">
+                      View ↗
+                    </span>
                   </a>
                 </div>
               </Reveal3D>
 
-              <Reveal3D delay={120} className="lg:col-span-7">
+              <Reveal3D direction="right" delay={120} className="lg:col-span-7">
                 <InquiryForm />
               </Reveal3D>
             </div>

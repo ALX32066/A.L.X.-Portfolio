@@ -85,7 +85,7 @@ export default function InquiryForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-3xl bg-[#0A0A0C] border border-white/12 p-6 sm:p-8 space-y-4 shadow-2xl"
+      className="card-titanium rounded-3xl p-6 sm:p-8 space-y-4"
     >
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
