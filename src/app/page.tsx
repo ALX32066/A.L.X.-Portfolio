@@ -112,8 +112,14 @@ export default function PortfolioPage() {
       <header className="fixed top-3 inset-x-0 z-40 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto rounded-full bg-[#0B1120]/75 backdrop-blur-2xl border border-white/12 shadow-[0_14px_40px_-10px_rgba(0,0,0,0.75)] px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
           <a href="#" className="flex items-center gap-2.5 group">
-            <span className="w-8 h-8 rounded-full bg-gradient-to-br from-[#0284C7] to-[#38BDF8] text-[#050811] font-mono text-xs font-extrabold flex items-center justify-center shadow-md shadow-[#0EA5E9]/35 group-hover:scale-105 transition">
-              AX
+            <span className="relative w-9 h-9 rounded-xl overflow-hidden border border-white/15 shadow-md shadow-[#0EA5E9]/20 group-hover:scale-105 transition shrink-0">
+              <Image
+                src="/images/alx-logo.png"
+                alt="A.L.X. Digital Logo"
+                fill
+                sizes="36px"
+                className="object-cover"
+              />
             </span>
             <span className="text-xs sm:text-sm font-extrabold tracking-[0.22em] text-white">
               A.L.X.<span className="text-[#38BDF8]"> DIGITAL</span>
@@ -645,7 +651,16 @@ export default function PortfolioPage() {
       {/* Footer */}
       <footer className="border-t border-white/10 bg-[#050811] py-8">
         <div className="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2.5">
+            <span className="relative w-7 h-7 rounded-lg overflow-hidden border border-white/15 shrink-0">
+              <Image
+                src="/images/alx-logo.png"
+                alt="A.L.X. Logo"
+                fill
+                sizes="28px"
+                className="object-cover"
+              />
+            </span>
             <span>© 2026</span>
             <span className="font-bold tracking-[0.22em] text-white">A.L.X.</span>
             <span>All rights reserved.</span>
