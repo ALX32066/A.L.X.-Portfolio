@@ -8,7 +8,7 @@ export default function InquiryForm() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [business, setBusiness] = useState("");
-  const [budget, setBudget] = useState("$1,200 – $1,800 (Full Website + AI)");
+  const [budget, setBudget] = useState("$1,250 — Full Website + AI (Launch Offer)");
   const [message, setMessage] = useState("");
   const [website, setWebsite] = useState(""); // Hidden honeypot anti-spam field
   const [submitting, setSubmitting] = useState(false);
@@ -158,8 +158,8 @@ export default function InquiryForm() {
             <option value="$650 (24/7 AI Concierge Upgrade)">
               $650 — 24/7 AI Concierge Add-On
             </option>
-            <option value="$1,200 – $1,800 (Full Website + AI)">
-              $1,450 — Full Website + AI + Portal
+            <option value="$1,250 — Full Website + AI (Launch Offer)">
+              $1,250 — Full Website + AI + Portal (Save $200)
             </option>
             <option value="Custom SaaS / Automation ($2,000+)">
               $2,000+ — Custom SaaS / Automation

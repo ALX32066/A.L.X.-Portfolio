@@ -97,7 +97,8 @@ const PRICING = [
   },
   {
     name: "Full Website + AI System",
-    price: "$1,450",
+    originalPrice: "$1,450",
+    price: "$1,250",
     cadence: "one-time",
     description: "Complete luxury redesign + 24/7 AI concierge + live staff portal (like Lumina).",
     features: [
@@ -585,11 +586,21 @@ export default function PortfolioPage() {
                           </span>
                         )}
                       </div>
-                      <div className="mt-5 flex items-baseline gap-1.5">
+                      <div className="mt-5 flex items-baseline gap-2.5 flex-wrap">
+                        {"originalPrice" in plan && plan.originalPrice && (
+                          <span className="text-lg font-medium text-zinc-500 line-through">
+                            {plan.originalPrice}
+                          </span>
+                        )}
                         <span className="text-4xl font-bold tracking-tight text-white">
                           {plan.price}
                         </span>
                         <span className="text-xs text-zinc-400">{plan.cadence}</span>
+                        {"originalPrice" in plan && plan.originalPrice && (
+                          <span className="rounded-full bg-emerald-500/15 border border-emerald-400/30 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-300">
+                            Save $200
+                          </span>
+                        )}
                       </div>
                       <p className="text-xs text-zinc-300/85 mt-3 leading-relaxed">
                         {plan.description}
