@@ -14,8 +14,6 @@ interface CinematicLogoGateProps {
  * - Center Peak drops smoothly downward & recedes into depth
  * - Pure black cinema backdrop blends open radially (zero harsh vertical image crop!)
  */
-const INTRO_SESSION_KEY = "alx_intro_completed_v1";
-
 export default function CinematicLogoGate({ children }: CinematicLogoGateProps) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [progress, setProgress] = useState(0);
@@ -23,15 +21,7 @@ export default function CinematicLogoGate({ children }: CinematicLogoGateProps) 
 
   useEffect(() => {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const alreadySeen = (() => {
-      try {
-        return sessionStorage.getItem(INTRO_SESSION_KEY) === "1";
-      } catch {
-        return false;
-      }
-    })();
-
-    if (reducedMotion || alreadySeen) {
+    if (reducedMotion) {
       setProgress(1);
       setSkipped(true);
       return;
@@ -46,13 +36,6 @@ export default function CinematicLogoGate({ children }: CinematicLogoGateProps) 
       const scrollable = Math.max(1, el.offsetHeight - window.innerHeight);
       const raw = Math.min(1, Math.max(0, -rect.top / scrollable));
       setProgress(raw);
-      if (raw >= 0.96) {
-        try {
-          sessionStorage.setItem(INTRO_SESSION_KEY, "1");
-        } catch {
-          // Ignore storage errors
-        }
-      }
     };
 
     const onScroll = () => {
@@ -72,11 +55,6 @@ export default function CinematicLogoGate({ children }: CinematicLogoGateProps) 
   }, []);
 
   const handleSkip = () => {
-    try {
-      sessionStorage.setItem(INTRO_SESSION_KEY, "1");
-    } catch {
-      // Ignore storage errors
-    }
     const el = trackRef.current;
     if (el) {
       const targetY = el.offsetTop + el.offsetHeight - window.innerHeight;
