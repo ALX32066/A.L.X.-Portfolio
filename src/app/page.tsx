@@ -114,7 +114,7 @@ export default function PortfolioPage() {
           <a href="#" className="flex items-center gap-2.5 group">
             <span className="relative w-7 h-7 flex items-center justify-center group-hover:scale-110 transition shrink-0">
               <Image
-                src="/images/alx-logo.png"
+                src="/images/alx-mark.png"
                 alt="A.L.X. Digital Logo"
                 fill
                 sizes="28px"
@@ -170,7 +170,7 @@ export default function PortfolioPage() {
             {/* Floating 3D Metallic A.L.X. Emblem */}
             <div className="mx-auto mb-7 w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center animate-logo-3d">
               <Image
-                src="/images/alx-logo.png"
+                src="/images/alx-mark.png"
                 alt="A.L.X. Digital Emblem"
                 width={80}
                 height={80}
@@ -648,7 +648,7 @@ export default function PortfolioPage() {
           <div className="flex items-center gap-2.5">
             <span className="relative w-6 h-6 shrink-0">
               <Image
-                src="/images/alx-logo.png"
+                src="/images/alx-mark.png"
                 alt="A.L.X. Logo"
                 fill
                 sizes="24px"
