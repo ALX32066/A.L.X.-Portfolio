@@ -112,13 +112,13 @@ export default function PortfolioPage() {
       <header className="fixed top-3 inset-x-0 z-40 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto rounded-full bg-black/75 backdrop-blur-2xl border border-white/15 shadow-[0_14px_40px_-10px_rgba(0,0,0,0.95)] px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
           <a href="#" className="flex items-center gap-2.5 group">
-            <span className="relative w-9 h-9 rounded-xl overflow-hidden border border-white/15 shadow-md shadow-[#0EA5E9]/20 group-hover:scale-105 transition shrink-0">
+            <span className="relative w-8 h-8 flex items-center justify-center group-hover:scale-110 transition shrink-0">
               <Image
                 src="/images/alx-logo.png"
                 alt="A.L.X. Digital Logo"
                 fill
-                sizes="36px"
-                className="object-cover"
+                sizes="32px"
+                className="object-contain drop-shadow-[0_0_8px_rgba(56,189,248,0.35)]"
               />
             </span>
             <span className="text-xs sm:text-sm font-extrabold tracking-[0.22em] text-white">
@@ -167,15 +167,15 @@ export default function PortfolioPage() {
           <div className="pointer-events-none absolute bottom-0 inset-x-0 h-36 bg-gradient-to-t from-black to-transparent" />
 
           <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 text-center">
-            {/* Floating 3D Metallic A.L.X. Emblem */}
-            <div className="mx-auto mb-6 w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden border border-white/20 shadow-[0_20px_50px_-10px_rgba(56,189,248,0.35)] animate-logo-3d">
+            {/* Floating 3D Transparent Metallic A.L.X. Icon */}
+            <div className="mx-auto mb-6 w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center animate-logo-3d">
               <Image
                 src="/images/alx-logo.png"
                 alt="A.L.X. Digital 3D Emblem"
                 width={80}
                 height={80}
                 priority
-                className="w-full h-full object-cover"
+                className="w-full h-full object-contain drop-shadow-[0_14px_30px_rgba(56,189,248,0.4)]"
               />
             </div>
 
@@ -664,13 +664,13 @@ export default function PortfolioPage() {
       <footer className="border-t border-white/10 bg-black py-8">
         <div className="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
           <div className="flex items-center gap-2.5">
-            <span className="relative w-7 h-7 rounded-lg overflow-hidden border border-white/15 shrink-0">
+            <span className="relative w-6 h-6 shrink-0">
               <Image
                 src="/images/alx-logo.png"
                 alt="A.L.X. Logo"
                 fill
-                sizes="28px"
-                className="object-cover"
+                sizes="24px"
+                className="object-contain"
               />
             </span>
             <span>© 2026</span>
