@@ -7,7 +7,7 @@ import Reveal3D from "@/components/Reveal3D";
 const MARQUEE_STACK = [
   "NEXT.JS 16 TURBOPACK",
   "TYPESCRIPT 5",
-  "GEMINI & OPENAI AGENTS",
+  "CUSTOM AI AGENTS",
   "SUPABASE POSTGRES + RLS",
   "HMAC-SHA256 SECURITY",
   "VERCEL GLOBAL EDGE",
@@ -27,7 +27,7 @@ const SERVICES = [
     number: "02",
     title: "24/7 Custom AI Receptionists",
     description:
-      "Guardrailed Gemini & OpenAI agents trained strictly on your services, pricing, and policies — answering questions and booking visits automatically after hours.",
+      "Guardrailed custom AI agents trained strictly on your services, pricing, and policies — answering questions and booking visits automatically after hours.",
     tags: ["Function Calling", "Guardrails", "Instant Triage", "24/7 Capture"],
   },
   {
@@ -303,7 +303,7 @@ export default function PortfolioPage() {
                               Live Architecture
                             </p>
                             <p className="text-xs font-semibold text-white">
-                              Gemini AI Agent → Supabase Postgres → /staff Portal
+                              A.L.X. AI Engine → Supabase Postgres → /staff Portal
                             </p>
                           </div>
                           <span className="shrink-0 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 px-2.5 py-0.5 text-[10px] font-bold">
@@ -336,8 +336,8 @@ export default function PortfolioPage() {
                             ✓
                           </span>
                           <span>
-                            <strong className="text-white">24/7 AI Concierge (Gemini Tool Calling):</strong>{" "}
-                            Strict dental guardrails + automatic appointment booking.
+                            <strong className="text-white">24/7 Custom AI Concierge:</strong>{" "}
+                            Strict dental guardrails + automated real-time appointment booking.
                           </span>
                         </li>
                         <li className="flex items-start gap-2.5">
@@ -538,7 +538,7 @@ export default function PortfolioPage() {
                   <Tilt3DCard
                     className={`h-full rounded-3xl p-7 flex flex-col justify-between border transition ${
                       plan.featured
-                        ? "bg-gradient-to-b from-[#0E2242] to-[#0B1120] border-[#38BDF8]/55 shadow-2xl shadow-[#0EA5E9]/20"
+                        ? "bg-gradient-to-b from-[#141418] to-[#08080A] border-[#38BDF8]/55 shadow-2xl shadow-[#0EA5E9]/18"
                         : "bg-[#0A0A0C] border-white/10 hover:border-white/25"
                     }`}
                   >
