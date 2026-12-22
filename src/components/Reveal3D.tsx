@@ -22,7 +22,7 @@ export default function Reveal3D({ children, delay = 0, className = "" }: Reveal
           observer.unobserve(el);
         }
       },
-      { threshold: 0.12 }
+      { threshold: 0.1 }
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -34,10 +34,10 @@ export default function Reveal3D({ children, delay = 0, className = "" }: Reveal
       style={{
         transitionDelay: `${delay}ms`,
         transform: visible
-          ? "perspective(1000px) translateY(0px) rotateX(0deg)"
-          : "perspective(1000px) translateY(24px) rotateX(6deg)",
+          ? "perspective(1100px) translate3d(0, 0, 0) rotateX(0deg) scale(1)"
+          : "perspective(1100px) translate3d(0, 32px, -30px) rotateX(10deg) scale(0.96)",
       }}
-      className={`transition-all duration-700 ease-out ${
+      className={`transition-all duration-700 ease-out will-change-transform ${
         visible ? "opacity-100" : "opacity-0"
       } ${className}`}
     >

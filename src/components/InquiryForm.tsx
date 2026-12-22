@@ -43,7 +43,7 @@ export default function InquiryForm() {
       `Hi Dhananjaya! I just submitted inquiry ${submittedRef} on A.L.X. Digital (${business || "New Project"} — ${budget}).`
     );
     return (
-      <div className="rounded-3xl bg-[#0B1120] border border-sky-500/30 p-8 text-center space-y-4">
+      <div className="rounded-3xl bg-[#0A0A0C] border border-white/15 p-8 text-center space-y-4">
         <div className="mx-auto w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-400/30 text-[#38BDF8] flex items-center justify-center text-xl font-bold">
           ✓
         </div>
@@ -51,7 +51,7 @@ export default function InquiryForm() {
           Inquiry Received • {submittedRef}
         </p>
         <h3 className="text-2xl font-bold text-white">Thanks, {name}!</h3>
-        <p className="text-sm text-slate-400 max-w-md mx-auto">
+        <p className="text-sm text-zinc-400 max-w-md mx-auto">
           I&apos;ll review your details and reply within 12 hours with a tailored prototype plan.
           Want an instant response? Tap below to continue on WhatsApp.
         </p>
@@ -60,7 +60,7 @@ export default function InquiryForm() {
             href={`https://wa.me/${WHATSAPP_NUMBER}?text=${waText}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full bg-[#0EA5E9] hover:bg-[#38BDF8] text-[#050811] px-6 py-3 text-xs font-bold transition"
+            className="rounded-full bg-white hover:bg-zinc-200 text-black px-6 py-3 text-xs font-bold transition"
           >
             Continue on WhatsApp →
           </a>
@@ -73,7 +73,7 @@ export default function InquiryForm() {
               setBusiness("");
               setMessage("");
             }}
-            className="rounded-full border border-white/15 hover:border-white/30 text-slate-300 px-5 py-3 text-xs font-semibold transition cursor-pointer"
+            className="rounded-full border border-white/15 hover:border-white/30 text-zinc-300 px-5 py-3 text-xs font-semibold transition cursor-pointer"
           >
             Send Another
           </button>
@@ -85,11 +85,11 @@ export default function InquiryForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-3xl bg-[#0B1120] border border-white/10 p-6 sm:p-8 space-y-4 shadow-2xl"
+      className="rounded-3xl bg-[#0A0A0C] border border-white/12 p-6 sm:p-8 space-y-4 shadow-2xl"
     >
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label htmlFor="inq-name" className="block text-xs font-semibold text-slate-300 mb-1.5">
+          <label htmlFor="inq-name" className="block text-xs font-semibold text-zinc-300 mb-1.5">
             Your Name *
           </label>
           <input
@@ -99,11 +99,11 @@ export default function InquiryForm() {
             placeholder="Dr. Sarah Mitchell"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="w-full rounded-xl bg-[#050811] border border-white/10 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus-visible:border-[#38BDF8] focus-visible:ring-2 focus-visible:ring-[#38BDF8]/25 focus-visible:outline-none transition"
+            className="w-full rounded-xl bg-black border border-white/12 px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus-visible:border-[#38BDF8] focus-visible:ring-2 focus-visible:ring-[#38BDF8]/25 focus-visible:outline-none transition"
           />
         </div>
         <div>
-          <label htmlFor="inq-email" className="block text-xs font-semibold text-slate-300 mb-1.5">
+          <label htmlFor="inq-email" className="block text-xs font-semibold text-zinc-300 mb-1.5">
             Work Email *
           </label>
           <input
@@ -113,14 +113,14 @@ export default function InquiryForm() {
             placeholder="sarah@clinic.com"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full rounded-xl bg-[#050811] border border-white/10 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus-visible:border-[#38BDF8] focus-visible:ring-2 focus-visible:ring-[#38BDF8]/25 focus-visible:outline-none transition"
+            className="w-full rounded-xl bg-black border border-white/12 px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus-visible:border-[#38BDF8] focus-visible:ring-2 focus-visible:ring-[#38BDF8]/25 focus-visible:outline-none transition"
           />
         </div>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label htmlFor="inq-biz" className="block text-xs font-semibold text-slate-300 mb-1.5">
+          <label htmlFor="inq-biz" className="block text-xs font-semibold text-zinc-300 mb-1.5">
             Clinic / Business Name
           </label>
           <input
@@ -129,18 +129,18 @@ export default function InquiryForm() {
             placeholder="e.g. BrightSmile Dental NYC"
             value={business}
             onChange={(e) => setBusiness(e.target.value)}
-            className="w-full rounded-xl bg-[#050811] border border-white/10 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus-visible:border-[#38BDF8] focus-visible:ring-2 focus-visible:ring-[#38BDF8]/25 focus-visible:outline-none transition"
+            className="w-full rounded-xl bg-black border border-white/12 px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus-visible:border-[#38BDF8] focus-visible:ring-2 focus-visible:ring-[#38BDF8]/25 focus-visible:outline-none transition"
           />
         </div>
         <div>
-          <label htmlFor="inq-budget" className="block text-xs font-semibold text-slate-300 mb-1.5">
+          <label htmlFor="inq-budget" className="block text-xs font-semibold text-zinc-300 mb-1.5">
             Project Scope
           </label>
           <select
             id="inq-budget"
             value={budget}
             onChange={(e) => setBudget(e.target.value)}
-            className="w-full rounded-xl bg-[#050811] border border-white/10 px-4 py-3 text-sm text-white focus-visible:border-[#38BDF8] focus-visible:ring-2 focus-visible:ring-[#38BDF8]/25 focus-visible:outline-none transition cursor-pointer"
+            className="w-full rounded-xl bg-black border border-white/12 px-4 py-3 text-sm text-white focus-visible:border-[#38BDF8] focus-visible:ring-2 focus-visible:ring-[#38BDF8]/25 focus-visible:outline-none transition cursor-pointer"
           >
             <option value="$650 (24/7 AI Concierge Upgrade)">
               $650 — 24/7 AI Concierge Add-On
@@ -156,7 +156,7 @@ export default function InquiryForm() {
       </div>
 
       <div>
-        <label htmlFor="inq-msg" className="block text-xs font-semibold text-slate-300 mb-1.5">
+        <label htmlFor="inq-msg" className="block text-xs font-semibold text-zinc-300 mb-1.5">
           What would you like to build?
         </label>
         <textarea
@@ -165,7 +165,7 @@ export default function InquiryForm() {
           placeholder="Share your current website URL or goals (e.g., more cosmetic bookings, 24/7 AI receptionist)..."
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          className="w-full rounded-xl bg-[#050811] border border-white/10 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus-visible:border-[#38BDF8] focus-visible:ring-2 focus-visible:ring-[#38BDF8]/25 focus-visible:outline-none transition"
+          className="w-full rounded-xl bg-black border border-white/12 px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus-visible:border-[#38BDF8] focus-visible:ring-2 focus-visible:ring-[#38BDF8]/25 focus-visible:outline-none transition"
         />
       </div>
 

@@ -107,10 +107,10 @@ const PRICING = [
 
 export default function PortfolioPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#050811] text-[#F8FAFC]">
-      {/* Floating Rounded Glass Header */}
+    <div className="min-h-screen flex flex-col bg-black text-[#FAFAFA]">
+      {/* Floating Rounded Stealth-Black Glass Header */}
       <header className="fixed top-3 inset-x-0 z-40 px-4 sm:px-6">
-        <div className="max-w-6xl mx-auto rounded-full bg-[#0B1120]/75 backdrop-blur-2xl border border-white/12 shadow-[0_14px_40px_-10px_rgba(0,0,0,0.75)] px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+        <div className="max-w-6xl mx-auto rounded-full bg-black/75 backdrop-blur-2xl border border-white/15 shadow-[0_14px_40px_-10px_rgba(0,0,0,0.95)] px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
           <a href="#" className="flex items-center gap-2.5 group">
             <span className="relative w-9 h-9 rounded-xl overflow-hidden border border-white/15 shadow-md shadow-[#0EA5E9]/20 group-hover:scale-105 transition shrink-0">
               <Image
@@ -157,17 +157,29 @@ export default function PortfolioPage() {
       </header>
 
       <main id="main-content" className="flex-1">
-        {/* 3D INTERACTIVE LUXURY TECH HERO */}
-        <section className="relative min-h-[94vh] flex flex-col justify-center overflow-hidden bg-grid-subtle pt-28 pb-20">
-          {/* Real-Time Interactive 3D Geodesic Neural Core */}
+        {/* PURE BLACK 3D INTERACTIVE STEALTH HERO */}
+        <section className="relative min-h-[95vh] flex flex-col justify-center overflow-hidden bg-black bg-grid-black pt-28 pb-20">
+          {/* Real-Time Interactive 3D Geodesic Core + Dual Gyro Rings + 3D Starfield */}
           <Hero3DScene />
 
-          {/* Deep Ambient Aurora Glows */}
-          <div className="pointer-events-none absolute -top-36 left-1/2 -translate-x-1/2 w-[820px] h-[420px] rounded-full bg-[#0EA5E9]/16 blur-[130px]" />
-          <div className="pointer-events-none absolute bottom-0 inset-x-0 h-32 bg-gradient-to-t from-[#050811] to-transparent" />
+          {/* Subtle Chrome/Cyan Top Ambient Spotlight */}
+          <div className="pointer-events-none absolute -top-36 left-1/2 -translate-x-1/2 w-[780px] h-[380px] rounded-full bg-white/[0.06] blur-[120px]" />
+          <div className="pointer-events-none absolute bottom-0 inset-x-0 h-36 bg-gradient-to-t from-black to-transparent" />
 
           <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 text-center">
-            <div className="inline-flex items-center gap-2 rounded-full bg-[#0B1120]/80 backdrop-blur-md border border-sky-400/25 px-4 py-1.5 text-xs font-medium text-sky-200 mb-7 shadow-lg animate-fade-in-up">
+            {/* Floating 3D Metallic A.L.X. Emblem */}
+            <div className="mx-auto mb-6 w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden border border-white/20 shadow-[0_20px_50px_-10px_rgba(56,189,248,0.35)] animate-logo-3d">
+              <Image
+                src="/images/alx-logo.png"
+                alt="A.L.X. Digital 3D Emblem"
+                width={80}
+                height={80}
+                priority
+                className="w-full h-full object-cover"
+              />
+            </div>
+
+            <div className="inline-flex items-center gap-2 rounded-full bg-black/80 backdrop-blur-md border border-white/15 px-4 py-1.5 text-xs font-medium text-zinc-200 mb-6 shadow-lg animate-fade-in-up">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
@@ -177,12 +189,12 @@ export default function PortfolioPage() {
 
             <h1 className="text-4xl sm:text-6xl lg:text-[68px] font-extrabold tracking-[-0.03em] text-white leading-[1.04] max-w-4xl mx-auto animate-fade-in-up">
               We build AI-powered websites that{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#7DD3FC] via-[#38BDF8] to-[#0EA5E9]">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-[#BAE6FD] to-[#38BDF8]">
                 book clients while you sleep.
               </span>
             </h1>
 
-            <p className="mt-6 text-base sm:text-lg text-slate-300/90 max-w-2xl mx-auto leading-relaxed">
+            <p className="mt-6 text-base sm:text-lg text-zinc-400 max-w-2xl mx-auto leading-relaxed">
               Full-stack Next.js web applications, 24/7 custom AI receptionists, and secure
               Supabase client portals — engineered to turn after-hours visitors into confirmed
               revenue.
@@ -191,13 +203,13 @@ export default function PortfolioPage() {
             <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
               <a
                 href="#contact"
-                className="btn-shimmer rounded-full bg-gradient-to-r from-[#0284C7] via-[#0EA5E9] to-[#38BDF8] hover:brightness-110 hover:-translate-y-0.5 text-white px-8 py-4 text-sm font-bold shadow-[0_14px_40px_-8px_rgba(14,165,233,0.65)] transition"
+                className="btn-shimmer rounded-full bg-white hover:bg-zinc-200 hover:-translate-y-0.5 text-black px-8 py-4 text-sm font-bold shadow-[0_14px_40px_-8px_rgba(255,255,255,0.3)] transition"
               >
                 Request a Free Custom Preview →
               </a>
               <a
                 href="#work"
-                className="rounded-full bg-[#0B1120]/80 backdrop-blur-md hover:bg-white/10 border border-white/15 hover:border-sky-400/40 text-white px-7 py-4 text-sm font-semibold transition"
+                className="rounded-full bg-black/80 backdrop-blur-md hover:bg-white/10 border border-white/20 hover:border-white/40 text-white px-7 py-4 text-sm font-semibold transition"
               >
                 Inspect Live Production Work
               </a>
@@ -205,24 +217,24 @@ export default function PortfolioPage() {
 
             {/* Floating 3D Value Metrics Strip */}
             <div className="mt-14 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto">
-              <div className="animate-float-slow rounded-2xl bg-[#0B1120]/80 backdrop-blur-xl border border-white/10 px-5 py-4 shadow-xl">
-                <p className="font-mono text-2xl font-bold text-[#38BDF8]">7 Days</p>
-                <p className="text-xs text-slate-400 mt-0.5">Concept to Live Production</p>
+              <div className="animate-float-slow rounded-2xl bg-[#09090B]/90 backdrop-blur-xl border border-white/12 px-5 py-4 shadow-2xl">
+                <p className="font-mono text-2xl font-bold text-white">7 Days</p>
+                <p className="text-xs text-zinc-400 mt-0.5">Concept to Live Production</p>
               </div>
-              <div className="animate-float-delayed rounded-2xl bg-[#0B1120]/80 backdrop-blur-xl border border-sky-400/25 px-5 py-4 shadow-xl">
-                <p className="font-mono text-2xl font-bold text-white">24/7 AI</p>
-                <p className="text-xs text-slate-400 mt-0.5">Automated Lead &amp; Booking Desk</p>
+              <div className="animate-float-delayed rounded-2xl bg-[#09090B]/90 backdrop-blur-xl border border-[#38BDF8]/35 px-5 py-4 shadow-2xl">
+                <p className="font-mono text-2xl font-bold text-[#38BDF8]">24/7 AI</p>
+                <p className="text-xs text-zinc-400 mt-0.5">Automated Lead &amp; Booking Desk</p>
               </div>
-              <div className="animate-float-slow rounded-2xl bg-[#0B1120]/80 backdrop-blur-xl border border-white/10 px-5 py-4 shadow-xl">
-                <p className="font-mono text-2xl font-bold text-[#38BDF8]">100%</p>
-                <p className="text-xs text-slate-400 mt-0.5">Code &amp; Database Ownership</p>
+              <div className="animate-float-slow rounded-2xl bg-[#09090B]/90 backdrop-blur-xl border border-white/12 px-5 py-4 shadow-2xl">
+                <p className="font-mono text-2xl font-bold text-white">100%</p>
+                <p className="text-xs text-zinc-400 mt-0.5">Code &amp; Database Ownership</p>
               </div>
             </div>
           </div>
         </section>
 
         {/* SMOOTH INFINITE ENGINEERING MARQUEE */}
-        <section className="border-y border-white/10 bg-[#070B16] py-4 overflow-hidden">
+        <section className="border-y border-white/10 bg-[#050507] py-4 overflow-hidden">
           <div className="animate-marquee flex items-center gap-10">
             {[...MARQUEE_STACK, ...MARQUEE_STACK].map((item, idx) => (
               <div
@@ -257,12 +269,12 @@ export default function PortfolioPage() {
             <Reveal3D delay={100}>
               <Tilt3DCard
                 maxTilt={3.5}
-                className="rounded-3xl overflow-hidden bg-gradient-to-br from-[#0E172A] via-[#0B1120] to-[#080D1A] border border-white/12 shadow-[0_30px_90px_-20px_rgba(14,165,233,0.2)]"
+                className="rounded-3xl overflow-hidden bg-gradient-to-br from-[#121215] via-[#09090B] to-black border border-white/15 shadow-[0_30px_90px_-20px_rgba(56,189,248,0.18)]"
               >
                 <div className="grid grid-cols-1 lg:grid-cols-12">
                   {/* Left: 3D Browser Mockup Frame with Floating Telemetry Badges */}
                   <div className="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-center bg-gradient-to-br from-[#0EA5E9]/10 via-[#0B1120] to-[#050811]">
-                    <div className="relative rounded-2xl overflow-hidden border border-white/15 shadow-2xl bg-[#050811]">
+                    <div className="relative rounded-2xl overflow-hidden border border-white/15 shadow-2xl bg-black">
                       {/* Sleek macOS Browser Chrome */}
                       <div className="flex items-center gap-2 px-4 py-2.5 bg-[#0F172A] border-b border-white/10">
                         <span className="w-2.5 h-2.5 rounded-full bg-rose-400/80" />
@@ -285,7 +297,7 @@ export default function PortfolioPage() {
                         <div className="absolute inset-0 bg-gradient-to-t from-[#050811]/80 via-transparent to-transparent" />
 
                         {/* Floating 3D Live Status Pill */}
-                        <div className="animate-float-slow absolute bottom-4 left-4 right-4 rounded-xl bg-[#050811]/85 backdrop-blur-md border border-sky-400/30 px-4 py-3 flex items-center justify-between gap-3">
+                        <div className="animate-float-slow absolute bottom-4 left-4 right-4 rounded-xl bg-black/85 backdrop-blur-md border border-sky-400/30 px-4 py-3 flex items-center justify-between gap-3">
                           <div>
                             <p className="font-mono text-[10px] uppercase tracking-wider text-[#38BDF8]">
                               Live Architecture
@@ -377,7 +389,7 @@ export default function PortfolioPage() {
         </section>
 
         {/* STORYTELLING CONTRAST: OLD STATIC WEBSITE VS A.L.X. AI SYSTEM */}
-        <section id="why-alx" className="py-24 border-t border-white/10 bg-[#070B16]">
+        <section id="why-alx" className="py-24 border-t border-white/10 bg-[#050507]">
           <div className="max-w-6xl mx-auto px-5 sm:px-8">
             <Reveal3D className="text-center max-w-2xl mx-auto mb-14">
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#38BDF8]">
@@ -390,7 +402,7 @@ export default function PortfolioPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <Reveal3D>
-                <div className="h-full rounded-3xl bg-[#0B1120]/70 border border-white/8 p-8 space-y-4">
+                <div className="h-full rounded-3xl bg-[#0A0A0C]/70 border border-white/8 p-8 space-y-4">
                   <span className="inline-block rounded-full bg-rose-500/10 border border-rose-500/25 px-3 py-1 font-mono text-[11px] font-semibold text-rose-300">
                     OUTDATED STATIC WEBSITE
                   </span>
@@ -413,7 +425,7 @@ export default function PortfolioPage() {
               </Reveal3D>
 
               <Reveal3D delay={120}>
-                <Tilt3DCard className="h-full rounded-3xl bg-gradient-to-br from-[#0D213F] via-[#0B1120] to-[#081020] border border-[#38BDF8]/40 p-8 space-y-4 shadow-xl shadow-[#0EA5E9]/10">
+                <Tilt3DCard className="h-full rounded-3xl bg-gradient-to-br from-[#141418] via-[#0A0A0C] to-black border border-[#38BDF8]/40 p-8 space-y-4 shadow-xl shadow-[#0EA5E9]/10">
                   <span className="inline-block rounded-full bg-sky-500/15 border border-sky-400/35 px-3 py-1 font-mono text-[11px] font-semibold text-[#38BDF8]">
                     A.L.X. AI-POWERED SYSTEM
                   </span>
@@ -453,7 +465,7 @@ export default function PortfolioPage() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {SERVICES.map((svc, idx) => (
                 <Reveal3D key={svc.number} delay={idx * 90}>
-                  <Tilt3DCard className="h-full rounded-3xl bg-[#0B1120] border border-white/10 hover:border-[#38BDF8]/45 p-7 flex flex-col justify-between transition">
+                  <Tilt3DCard className="h-full rounded-3xl bg-[#0A0A0C] border border-white/10 hover:border-[#38BDF8]/45 p-7 flex flex-col justify-between transition">
                     <div>
                       <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-sky-500/10 border border-sky-400/25 font-mono text-xs font-bold text-[#38BDF8]">
                         {svc.number}
@@ -481,7 +493,7 @@ export default function PortfolioPage() {
         </section>
 
         {/* 7-DAY LAUNCH PROCESS */}
-        <section id="process" className="py-24 border-t border-white/10 bg-[#070B16]">
+        <section id="process" className="py-24 border-t border-white/10 bg-[#050507]">
           <div className="max-w-6xl mx-auto px-5 sm:px-8">
             <Reveal3D className="max-w-2xl mb-14">
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#38BDF8]">
@@ -495,7 +507,7 @@ export default function PortfolioPage() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {PROCESS_STEPS.map((p, idx) => (
                 <Reveal3D key={p.step} delay={idx * 100}>
-                  <div className="h-full rounded-3xl bg-[#0B1120] border border-white/10 hover:border-sky-400/35 p-7 space-y-3 transition">
+                  <div className="h-full rounded-3xl bg-[#0A0A0C] border border-white/10 hover:border-sky-400/35 p-7 space-y-3 transition">
                     <span className="inline-block rounded-full bg-sky-500/10 border border-sky-400/25 px-3 py-1 font-mono text-xs font-semibold text-[#38BDF8]">
                       {p.step}
                     </span>
@@ -527,7 +539,7 @@ export default function PortfolioPage() {
                     className={`h-full rounded-3xl p-7 flex flex-col justify-between border transition ${
                       plan.featured
                         ? "bg-gradient-to-b from-[#0E2242] to-[#0B1120] border-[#38BDF8]/55 shadow-2xl shadow-[#0EA5E9]/20"
-                        : "bg-[#0B1120] border-white/10 hover:border-white/25"
+                        : "bg-[#0A0A0C] border-white/10 hover:border-white/25"
                     }`}
                   >
                     <div>
@@ -575,7 +587,7 @@ export default function PortfolioPage() {
         </section>
 
         {/* CONTACT & FOUNDER SECTION */}
-        <section id="contact" className="py-24 border-t border-white/10 bg-[#070B16]">
+        <section id="contact" className="py-24 border-t border-white/10 bg-[#050507]">
           <div className="max-w-6xl mx-auto px-5 sm:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
               <Reveal3D className="lg:col-span-5 space-y-6">
@@ -597,7 +609,7 @@ export default function PortfolioPage() {
                     href="https://wa.me/94772945838?text=Hi%20Dhananjaya!%20I%27d%20love%20to%20discuss%20an%20AI%20website%20project."
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between rounded-2xl bg-[#0B1120] border border-white/10 hover:border-[#38BDF8]/50 hover:-translate-y-0.5 px-5 py-4 transition"
+                    className="flex items-center justify-between rounded-2xl bg-[#0A0A0C] border border-white/10 hover:border-[#38BDF8]/50 hover:-translate-y-0.5 px-5 py-4 transition"
                   >
                     <div>
                       <p className="text-xs font-mono uppercase tracking-wider text-[#38BDF8]">
@@ -610,7 +622,7 @@ export default function PortfolioPage() {
 
                   <a
                     href="mailto:dhananjayadissanayakofficial@gmail.com"
-                    className="flex items-center justify-between rounded-2xl bg-[#0B1120] border border-white/10 hover:border-[#38BDF8]/50 hover:-translate-y-0.5 px-5 py-4 transition"
+                    className="flex items-center justify-between rounded-2xl bg-[#0A0A0C] border border-white/10 hover:border-[#38BDF8]/50 hover:-translate-y-0.5 px-5 py-4 transition"
                   >
                     <div className="min-w-0">
                       <p className="text-xs font-mono uppercase tracking-wider text-[#38BDF8]">
@@ -627,7 +639,7 @@ export default function PortfolioPage() {
                     href="https://github.com/ALX32066"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between rounded-2xl bg-[#0B1120] border border-white/10 hover:border-[#38BDF8]/50 hover:-translate-y-0.5 px-5 py-4 transition"
+                    className="flex items-center justify-between rounded-2xl bg-[#0A0A0C] border border-white/10 hover:border-[#38BDF8]/50 hover:-translate-y-0.5 px-5 py-4 transition"
                   >
                     <div>
                       <p className="text-xs font-mono uppercase tracking-wider text-[#38BDF8]">
@@ -649,7 +661,7 @@ export default function PortfolioPage() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-white/10 bg-[#050811] py-8">
+      <footer className="border-t border-white/10 bg-black py-8">
         <div className="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
           <div className="flex items-center gap-2.5">
             <span className="relative w-7 h-7 rounded-lg overflow-hidden border border-white/15 shrink-0">

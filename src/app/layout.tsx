@@ -63,7 +63,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${jakarta.variable} ${jetbrains.variable} scroll-smooth antialiased`}>
-      <body className="min-h-screen bg-[#050811] text-[#F8FAFC] font-sans selection:bg-[#0EA5E9] selection:text-white">
+      <body className="min-h-screen bg-black text-[#FAFAFA] font-sans selection:bg-[#38BDF8] selection:text-black">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-[#0EA5E9] focus:px-5 py-2.5 text-xs font-semibold text-white"
