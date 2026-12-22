@@ -42,22 +42,41 @@ const SERVICES = [
 
 const PROCESS_STEPS = [
   {
-    step: "01 / Day 1–2",
+    step: "01 / Day 1–3",
     title: "Discovery & Interactive Preview",
     detail:
       "We map your services, brand tone, and booking workflow, then share a live interactive prototype so you approve the exact feel upfront.",
   },
   {
-    step: "02 / Day 3–5",
+    step: "02 / Day 4–10",
     title: "Full-Stack AI & Database Build",
     detail:
       "We engineer your custom AI concierge, Supabase Postgres database, private staff portal, and automated conflict-free scheduling.",
   },
   {
-    step: "03 / Day 6–7",
+    step: "03 / Day 11–14",
     title: "Security Audit & Global Launch",
     detail:
       "Full production security hardening (CSP, HSTS, rate limiting, CSRF), SEO schema setup, and zero-downtime deployment on Vercel Edge.",
+  },
+];
+
+const FAQS = [
+  {
+    q: "Do I own 100% of the code, domain, and database?",
+    a: "Yes. Everything is deployed under your own GitHub, Vercel, and Supabase accounts with zero platform lock-in or hidden licensing fees.",
+  },
+  {
+    q: "What are the ongoing monthly hosting & AI costs?",
+    a: "For most boutique clinics and small businesses, Vercel + Supabase + AI API usage stays under $10–$25/month directly to those providers — or you can choose our hands-off $150/month care plan.",
+  },
+  {
+    q: "How does payment and revision work?",
+    a: "50% upfront to begin after you approve the interactive preview, and 50% only after your live site is tested and ready to launch. Includes 2 full revision rounds.",
+  },
+  {
+    q: "Can you customize the AI to follow strict clinic or business rules?",
+    a: "Yes. We build custom guardrails so the AI only answers questions about your verified services, pricing, and policies — and never makes medical diagnoses or off-topic replies.",
   },
 ];
 
@@ -72,7 +91,7 @@ const PRICING = [
       "Automated appointment booking flow",
       "Supabase Postgres database setup",
       "Private staff portal (/staff)",
-      "Delivered in 4–5 days",
+      "Delivered in 5–7 days",
     ],
     featured: false,
   },
@@ -86,7 +105,7 @@ const PRICING = [
       "24/7 Custom AI Receptionist with booking",
       "Supabase Postgres + Private Staff Portal",
       "Full Security Hardening & Technical SEO",
-      "Delivered in 7–10 days • 50/50 payment",
+      "Delivered in 10–14 days • 50/50 payment",
     ],
     featured: true,
   },
@@ -219,18 +238,18 @@ export default function PortfolioPage() {
 
             {/* Architectural Hairline Metrics Strip */}
             <div className="relative z-10 max-w-4xl w-full mx-auto px-5 sm:px-8">
-              <div className="grid grid-cols-3 divide-x divide-white/[0.1] rounded-2xl bg-white/[0.02] backdrop-blur-md border border-white/[0.08] py-4">
+              <div className="grid grid-cols-3 divide-x divide-white/[0.12] rounded-2xl bg-white/[0.03] backdrop-blur-md border border-white/[0.1] py-4">
                 <div className="text-center px-3">
-                  <p className="font-mono text-lg sm:text-2xl font-bold text-white">7 Days</p>
-                  <p className="text-[11px] sm:text-xs text-zinc-500 mt-0.5">Idea to Production</p>
+                  <p className="font-mono text-lg sm:text-2xl font-bold text-white">10–14 Days</p>
+                  <p className="text-xs text-zinc-400 mt-0.5">Concept to Launch</p>
                 </div>
                 <div className="text-center px-3">
                   <p className="font-mono text-lg sm:text-2xl font-bold text-white">24/7 AI</p>
-                  <p className="text-[11px] sm:text-xs text-zinc-500 mt-0.5">Automated Bookings</p>
+                  <p className="text-xs text-zinc-400 mt-0.5">Automated Bookings</p>
                 </div>
                 <div className="text-center px-3">
                   <p className="font-mono text-lg sm:text-2xl font-bold text-white">100%</p>
-                  <p className="text-[11px] sm:text-xs text-zinc-500 mt-0.5">Code Ownership</p>
+                  <p className="text-xs text-zinc-400 mt-0.5">Code Ownership</p>
                 </div>
               </div>
             </div>
@@ -258,8 +277,8 @@ export default function PortfolioPage() {
           <div className="relative max-w-6xl mx-auto px-5 sm:px-8">
             <Reveal3D className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-zinc-400">
-                  Selected Production Work
+                <p className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-400">
+                  Interactive Concept Build
                 </p>
                 <h2 className="text-3xl sm:text-5xl font-bold tracking-[-0.03em] text-white mt-2">
                   Lumina Dental Studio
@@ -267,7 +286,7 @@ export default function PortfolioPage() {
               </div>
               <span className="inline-flex items-center gap-2 rounded-full bg-[#141418] border border-white/20 px-4 py-1.5 text-xs font-semibold text-zinc-200 w-fit shadow-lg">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                Live Production • Vercel + Supabase
+                Live Interactive Demo • Vercel + Supabase
               </span>
             </Reveal3D>
 
@@ -321,16 +340,17 @@ export default function PortfolioPage() {
                   {/* Right: Clean Architectural Details */}
                   <div className="lg:col-span-6 p-7 sm:p-10 flex flex-col justify-between space-y-7">
                     <div className="space-y-4">
-                      <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500">
-                        Cosmetic Dentistry • SoHo, New York
+                      <p className="font-mono text-xs uppercase tracking-[0.18em] text-zinc-400">
+                        Dental Clinic Reference Architecture (Demo)
                       </p>
                       <h3 className="text-2xl sm:text-[28px] font-bold tracking-tight text-white leading-snug">
                         Luxury Patient Site + 24/7 AI Concierge + Private Staff Portal
                       </h3>
-                      <p className="text-sm text-zinc-400 leading-relaxed">
-                        Engineered to eliminate after-hours lead loss for high-ticket clinics.
-                        Visitors get instant answers on pricing &amp; PPO insurance and book
-                        appointments directly into a live Postgres database.
+                      <p className="text-sm text-zinc-300/90 leading-relaxed">
+                        A fully functional concept build demonstrating how boutique clinics can
+                        eliminate after-hours lead loss. Visitors get instant answers on pricing
+                        &amp; PPO insurance and book appointments directly into a live Postgres
+                        database.
                       </p>
 
                       <div className="pt-3 divide-y divide-white/[0.08] border-y border-white/[0.08] text-xs">
@@ -425,7 +445,7 @@ export default function PortfolioPage() {
                   <ul className="space-y-3.5 text-sm text-zinc-200">
                     <li className="flex items-start gap-3">
                       <span className="text-emerald-400 font-bold">✓</span>
-                      <span>Custom AI Concierge answers pricing &amp; FAQ questions in 1.2 seconds.</span>
+                      <span>Custom AI Concierge answers pricing &amp; FAQ questions instantly, 24/7.</span>
                     </li>
                     <li className="flex items-start gap-3">
                       <span className="text-emerald-400 font-bold">✓</span>
@@ -433,7 +453,7 @@ export default function PortfolioPage() {
                     </li>
                     <li className="flex items-start gap-3">
                       <span className="text-emerald-400 font-bold">✓</span>
-                      <span>Sub-2s Next.js Edge speed, AVIF media, and audited production security.</span>
+                      <span>Fast Next.js Edge delivery, AVIF media, and audited production security.</span>
                     </li>
                   </ul>
                 </Tilt3DCard>
@@ -499,7 +519,7 @@ export default function PortfolioPage() {
                 Delivery Timeline
               </p>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-white mt-2">
-                From kickoff to live production in 7 days.
+                From kickoff to live launch in 10–14 days.
               </h2>
             </Reveal3D>
 
@@ -598,6 +618,31 @@ export default function PortfolioPage() {
                       Get Started →
                     </a>
                   </Tilt3DCard>
+                </Reveal3D>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* FAQ SECTION (Builds Immediate Client Trust) */}
+        <section className="py-24 border-t border-white/[0.1] bg-black">
+          <div className="max-w-5xl mx-auto px-5 sm:px-8">
+            <Reveal3D className="text-center max-w-2xl mx-auto mb-12">
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-400">
+                Common Questions
+              </p>
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-white mt-2">
+                Everything you need to know before we start
+              </h2>
+            </Reveal3D>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              {FAQS.map((item, idx) => (
+                <Reveal3D key={item.q} delay={idx * 80}>
+                  <div className="card-titanium h-full rounded-2xl p-6 space-y-2.5">
+                    <h3 className="text-sm font-bold text-white">{item.q}</h3>
+                    <p className="text-xs sm:text-sm text-zinc-300/85 leading-relaxed">{item.a}</p>
+                  </div>
                 </Reveal3D>
               ))}
             </div>

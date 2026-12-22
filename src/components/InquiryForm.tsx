@@ -10,6 +10,7 @@ export default function InquiryForm() {
   const [business, setBusiness] = useState("");
   const [budget, setBudget] = useState("$1,200 – $1,800 (Full Website + AI)");
   const [message, setMessage] = useState("");
+  const [website, setWebsite] = useState(""); // Hidden honeypot anti-spam field
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
@@ -23,7 +24,7 @@ export default function InquiryForm() {
       const res = await fetch("/api/inquiries", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, business, budget, message }),
+        body: JSON.stringify({ name, email, business, budget, message, website }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -87,6 +88,18 @@ export default function InquiryForm() {
       onSubmit={handleSubmit}
       className="card-titanium rounded-3xl p-6 sm:p-8 space-y-4"
     >
+      {/* Hidden Honeypot Anti-Spam Field */}
+      <div className="hidden" aria-hidden="true">
+        <label htmlFor="inq-website">Website</label>
+        <input
+          id="inq-website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={website}
+          onChange={(e) => setWebsite(e.target.value)}
+        />
+      </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label htmlFor="inq-name" className="block text-xs font-semibold text-zinc-300 mb-1.5">

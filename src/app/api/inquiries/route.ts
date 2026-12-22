@@ -10,6 +10,88 @@ function clean(val: unknown, max = 300): string {
     .slice(0, max);
 }
 
+async function saveInquiryToSupabase(record: {
+  id: string;
+  name: string;
+  email: string;
+  business: string;
+  budget: string;
+  message: string;
+}) {
+  const url = process.env.SUPABASE_URL;
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !key) return { saved: false, reason: "not_configured" };
+
+  try {
+    const res = await fetch(`${url.replace(/\/$/, "")}/rest/v1/inquiries`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        apikey: key,
+        Authorization: `Bearer ${key}`,
+        Prefer: "return=minimal",
+      },
+      body: JSON.stringify(record),
+    });
+    if (!res.ok) {
+      const errText = await res.text();
+      console.error("[alx-inquiry] Supabase insert failed:", res.status, errText);
+      return { saved: false, reason: "db_error" };
+    }
+    return { saved: true };
+  } catch (err) {
+    console.error("[alx-inquiry] Supabase network error:", err);
+    return { saved: false, reason: "network_error" };
+  }
+}
+
+async function sendResendAlert(record: {
+  id: string;
+  name: string;
+  email: string;
+  business: string;
+  budget: string;
+  message: string;
+}) {
+  const apiKey = process.env.RESEND_API_KEY;
+  const toEmail = process.env.NOTIFY_EMAIL || "dhananjayadissanayakofficial@gmail.com";
+  if (!apiKey) return { emailed: false };
+
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${apiKey}`,
+      },
+      body: JSON.stringify({
+        from: "A.L.X. Digital Leads <onboarding@resend.dev>",
+        to: [toEmail],
+        reply_to: record.email,
+        subject: `New A.L.X. Client Inquiry: ${record.name} (${record.budget || "Project"})`,
+        html: `
+          <div style="font-family:sans-serif;line-height:1.6;color:#111;">
+            <h2>New Portfolio Inquiry (${record.id})</h2>
+            <p><strong>Name:</strong> ${record.name}</p>
+            <p><strong>Email:</strong> ${record.email}</p>
+            <p><strong>Business:</strong> ${record.business || "Not provided"}</p>
+            <p><strong>Scope / Budget:</strong> ${record.budget || "Not specified"}</p>
+            <p><strong>Message:</strong><br/>${record.message || "No message"}</p>
+          </div>
+        `,
+      }),
+    });
+    if (!res.ok) {
+      console.error("[alx-inquiry] Resend email failed:", res.status, await res.text());
+      return { emailed: false };
+    }
+    return { emailed: true };
+  } catch (err) {
+    console.error("[alx-inquiry] Resend error:", err);
+    return { emailed: false };
+  }
+}
+
 export async function POST(req: NextRequest) {
   const ip =
     req.headers.get("x-forwarded-for")?.split(",")[0].trim() ||
@@ -29,10 +111,16 @@ export async function POST(req: NextRequest) {
 
   try {
     const body = await req.json();
+
+    // Honeypot anti-spam trap: silently accept without saving/emailing if bot fills hidden field
+    if (body.website && String(body.website).trim().length > 0) {
+      return NextResponse.json({ ok: true, refId: "ALX-OK" }, { status: 201 });
+    }
+
     const name = clean(body.name, 80);
     const email = clean(body.email, 120);
     const business = clean(body.business, 100);
-    const budget = clean(body.budget, 50);
+    const budget = clean(body.budget, 60);
     const message = clean(body.message, 600);
 
     if (name.length < 2) {
@@ -43,17 +131,24 @@ export async function POST(req: NextRequest) {
     }
 
     const refId = `ALX-${Math.floor(1000 + Math.random() * 9000)}`;
-    console.info("[alx-inquiry]", { refId, name, email, business, budget, message });
+    const record = { id: refId, name, email, business, budget, message };
+
+    const [dbRes, mailRes] = await Promise.all([
+      saveInquiryToSupabase(record),
+      sendResendAlert(record),
+    ]);
 
     return NextResponse.json(
       {
         ok: true,
         refId,
-        summary: { name, email, business, budget },
+        persisted: dbRes.saved,
+        notified: mailRes.emailed,
       },
       { status: 201 }
     );
-  } catch {
+  } catch (err) {
+    console.error("[alx-inquiry] POST error:", err);
     return NextResponse.json({ error: "Invalid request." }, { status: 400 });
   }
 }

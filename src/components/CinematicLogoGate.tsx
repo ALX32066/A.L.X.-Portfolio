@@ -14,6 +14,8 @@ interface CinematicLogoGateProps {
  * - Center Peak drops smoothly downward & recedes into depth
  * - Pure black cinema backdrop blends open radially (zero harsh vertical image crop!)
  */
+const INTRO_SESSION_KEY = "alx_intro_completed_v1";
+
 export default function CinematicLogoGate({ children }: CinematicLogoGateProps) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [progress, setProgress] = useState(0);
@@ -21,7 +23,15 @@ export default function CinematicLogoGate({ children }: CinematicLogoGateProps) 
 
   useEffect(() => {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reducedMotion) {
+    const alreadySeen = (() => {
+      try {
+        return sessionStorage.getItem(INTRO_SESSION_KEY) === "1";
+      } catch {
+        return false;
+      }
+    })();
+
+    if (reducedMotion || alreadySeen) {
       setProgress(1);
       setSkipped(true);
       return;
@@ -36,6 +46,13 @@ export default function CinematicLogoGate({ children }: CinematicLogoGateProps) 
       const scrollable = Math.max(1, el.offsetHeight - window.innerHeight);
       const raw = Math.min(1, Math.max(0, -rect.top / scrollable));
       setProgress(raw);
+      if (raw >= 0.96) {
+        try {
+          sessionStorage.setItem(INTRO_SESSION_KEY, "1");
+        } catch {
+          // Ignore storage errors
+        }
+      }
     };
 
     const onScroll = () => {
@@ -55,6 +72,11 @@ export default function CinematicLogoGate({ children }: CinematicLogoGateProps) 
   }, []);
 
   const handleSkip = () => {
+    try {
+      sessionStorage.setItem(INTRO_SESSION_KEY, "1");
+    } catch {
+      // Ignore storage errors
+    }
     const el = trackRef.current;
     if (el) {
       const targetY = el.offsetTop + el.offsetHeight - window.innerHeight;
@@ -95,7 +117,10 @@ export default function CinematicLogoGate({ children }: CinematicLogoGateProps) 
   const isFullyOpen = p >= 0.985;
 
   return (
-    <div ref={trackRef} className="relative h-[220vh] bg-black">
+    <div
+      ref={trackRef}
+      className={`relative bg-black ${skipped ? "h-screen" : "h-[165vh] sm:h-[210vh]"}`}
+    >
       <div className="sticky top-0 h-screen w-full overflow-hidden bg-black">
         {/* LAYER 1: Live A.L.X. Hero Website Emerging Through the Parting Emblem */}
         <div

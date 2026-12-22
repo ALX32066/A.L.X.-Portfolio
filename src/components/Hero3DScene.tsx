@@ -25,6 +25,7 @@ export default function Hero3DScene() {
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let animId = 0;
+    let isVisible = true;
     let width = 0;
     let height = 0;
     let mouseX = 0;
@@ -209,15 +210,30 @@ export default function Hero3DScene() {
       drawRing(ringA, elapsed * 0.3, 0.14);
       drawRing(ringB, -elapsed * 0.38, 0.09);
 
-      if (!reducedMotion) {
+      if (!reducedMotion && isVisible) {
         animId = requestAnimationFrame(draw);
       }
     };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+        if (isVisible && !reducedMotion) {
+          cancelAnimationFrame(animId);
+          animId = requestAnimationFrame(draw);
+        } else {
+          cancelAnimationFrame(animId);
+        }
+      },
+      { threshold: 0.01 }
+    );
+    observer.observe(canvas);
 
     animId = requestAnimationFrame(draw);
 
     return () => {
       cancelAnimationFrame(animId);
+      observer.disconnect();
       window.removeEventListener("resize", resize);
       window.removeEventListener("mousemove", onMouseMove);
       window.removeEventListener("scroll", onScroll);
