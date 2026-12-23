@@ -20,16 +20,14 @@ export default function CinematicLogoGate({ children }: CinematicLogoGateProps) 
   const [skipped, setSkipped] = useState(false);
 
   useEffect(() => {
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reducedMotion) {
-      setProgress(1);
-      setSkipped(true);
-      return;
-    }
-
     let rafId = 0;
 
     const updateProgress = () => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        setProgress(1);
+        setSkipped(true);
+        return;
+      }
       const el = trackRef.current;
       if (!el) return;
       const rect = el.getBoundingClientRect();
@@ -43,7 +41,7 @@ export default function CinematicLogoGate({ children }: CinematicLogoGateProps) 
       rafId = requestAnimationFrame(updateProgress);
     };
 
-    updateProgress();
+    rafId = requestAnimationFrame(updateProgress);
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
 
