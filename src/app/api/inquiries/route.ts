@@ -1,3 +1,4 @@
+import crypto from "crypto";
 import { NextRequest, NextResponse } from "next/server";
 
 const rateMap = new Map<string, number[]>();
@@ -8,6 +9,40 @@ function clean(val: unknown, max = 300): string {
     .replace(/\s+/g, " ")
     .trim()
     .slice(0, max);
+}
+
+function escapeHtml(str: string): string {
+  return str
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function isSameOrigin(req: NextRequest): boolean {
+  const fetchSite = req.headers.get("sec-fetch-site");
+  if (fetchSite === "cross-site") return false;
+
+  const origin = req.headers.get("origin");
+  if (!origin) return true;
+  const host = req.headers.get("host");
+  if (!host) return false;
+  try {
+    return new URL(origin).host === host;
+  } catch {
+    return false;
+  }
+}
+
+function getClientIp(req: NextRequest): string {
+  const realIp = req.headers.get("x-real-ip")?.trim();
+  if (realIp) return realIp;
+  const vercelForwarded = req.headers.get("x-vercel-forwarded-for");
+  if (vercelForwarded) return vercelForwarded.split(",")[0].trim();
+  const forwarded = req.headers.get("x-forwarded-for");
+  if (forwarded) return forwarded.split(",")[0].trim();
+  return "local";
 }
 
 async function saveInquiryToSupabase(record: {
@@ -71,12 +106,12 @@ async function sendResendAlert(record: {
         subject: `New A.L.X. Client Inquiry: ${record.name} (${record.budget || "Project"})`,
         html: `
           <div style="font-family:sans-serif;line-height:1.6;color:#111;">
-            <h2>New Portfolio Inquiry (${record.id})</h2>
-            <p><strong>Name:</strong> ${record.name}</p>
-            <p><strong>Email:</strong> ${record.email}</p>
-            <p><strong>Business:</strong> ${record.business || "Not provided"}</p>
-            <p><strong>Scope / Budget:</strong> ${record.budget || "Not specified"}</p>
-            <p><strong>Message:</strong><br/>${record.message || "No message"}</p>
+            <h2>New Portfolio Inquiry (${escapeHtml(record.id)})</h2>
+            <p><strong>Name:</strong> ${escapeHtml(record.name)}</p>
+            <p><strong>Email:</strong> ${escapeHtml(record.email)}</p>
+            <p><strong>Business:</strong> ${escapeHtml(record.business || "Not provided")}</p>
+            <p><strong>Scope / Budget:</strong> ${escapeHtml(record.budget || "Not specified")}</p>
+            <p><strong>Message:</strong><br/>${escapeHtml(record.message || "No message")}</p>
           </div>
         `,
       }),
@@ -93,13 +128,28 @@ async function sendResendAlert(record: {
 }
 
 export async function POST(req: NextRequest) {
-  const ip =
-    req.headers.get("x-forwarded-for")?.split(",")[0].trim() ||
-    req.headers.get("x-real-ip") ||
-    "local";
+  if (!isSameOrigin(req)) {
+    return NextResponse.json({ error: "Forbidden origin." }, { status: 403 });
+  }
 
+  const contentLength = Number(req.headers.get("content-length") || "0");
+  if (contentLength > 16_384) {
+    return NextResponse.json({ error: "Payload too large." }, { status: 413 });
+  }
+
+  const ip = getClientIp(req);
   const now = Date.now();
-  const hits = (rateMap.get(ip) || []).filter((t) => now - t < 10 * 60 * 1000);
+  const windowMs = 10 * 60 * 1000;
+
+  if (rateMap.size > 1000) {
+    for (const [k, list] of rateMap.entries()) {
+      const fresh = list.filter((t) => now - t < windowMs);
+      if (fresh.length === 0) rateMap.delete(k);
+      else rateMap.set(k, fresh);
+    }
+  }
+
+  const hits = (rateMap.get(ip) || []).filter((t) => now - t < windowMs);
   if (hits.length >= 6) {
     return NextResponse.json(
       { error: "Too many inquiries sent. Please reach out directly via WhatsApp or email." },
@@ -111,6 +161,9 @@ export async function POST(req: NextRequest) {
 
   try {
     const body = await req.json();
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+      return NextResponse.json({ error: "Invalid request." }, { status: 400 });
+    }
 
     // Honeypot anti-spam trap: silently accept without saving/emailing if bot fills hidden field
     if (body.website && String(body.website).trim().length > 0) {
@@ -130,7 +183,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Please enter a valid email address." }, { status: 400 });
     }
 
-    const refId = `ALX-${Math.floor(1000 + Math.random() * 9000)}`;
+    const refId = `ALX-${crypto.randomInt(100000, 999999)}`;
     const record = { id: refId, name, email, business, budget, message };
 
     const [dbRes, mailRes] = await Promise.all([
