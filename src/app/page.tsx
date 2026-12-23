@@ -297,44 +297,70 @@ export default function PortfolioPage() {
                 className="card-titanium-featured rounded-3xl overflow-hidden"
               >
                 <div className="grid grid-cols-1 lg:grid-cols-12">
-                  {/* Left: Matte Black Browser Showcase */}
+                  {/* Left: Dual-Device Showcase — Matte Black macOS Browser + Floating Titanium iPhone Mockup */}
                   <div className="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-center bg-gradient-to-b from-white/[0.03] to-black border-b lg:border-b-0 lg:border-r border-white/[0.08]">
-                    <div className="relative rounded-2xl overflow-hidden border border-white/[0.12] bg-black shadow-2xl">
-                      <div className="flex items-center gap-2 px-4 py-2.5 bg-[#0D0D0F] border-b border-white/[0.08]">
-                        <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F56]" />
-                        <span className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]" />
-                        <span className="w-2.5 h-2.5 rounded-full bg-[#27C93F]" />
-                        <span className="ml-2 flex-1 rounded-md bg-white/[0.04] px-3 py-1 font-mono text-[10px] text-zinc-400 truncate">
-                          lumina-dental-drab-eight.vercel.app
-                        </span>
-                      </div>
-
-                      <div className="relative aspect-[16/10] w-full bg-[#075985]">
-                        <Image
-                          src="/images/lumina-live-screenshot.png"
-                          alt="Lumina Dental Studio live production website screenshot"
-                          fill
-                          priority
-                          sizes="(max-width: 1024px) 100vw, 48vw"
-                          className="object-cover object-top"
-                        />
-                        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
-
-                        <div className="animate-float-slow absolute bottom-3 left-3 right-3 rounded-xl bg-black/85 backdrop-blur-xl border border-white/[0.14] px-3.5 py-2.5 flex items-center justify-between gap-3">
-                          <div>
-                            <p className="font-mono text-[9px] uppercase tracking-widest text-zinc-400">
-                              Live Pipeline
-                            </p>
-                            <p className="text-[11px] font-semibold text-white mt-0.5">
-                              A.L.X. AI Engine → Supabase Postgres → /staff
-                            </p>
-                          </div>
-                          <span className="shrink-0 inline-flex items-center gap-1.5 text-[10px] font-mono font-semibold text-emerald-400">
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                            LIVE
+                    <div className="relative pb-10 sm:pb-12 sm:pr-10">
+                      {/* Desktop macOS Browser Mockup */}
+                      <div className="relative rounded-2xl overflow-hidden border border-white/[0.12] bg-black shadow-2xl">
+                        <div className="flex items-center gap-2 px-4 py-2.5 bg-[#0D0D0F] border-b border-white/[0.08]">
+                          <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F56]" />
+                          <span className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]" />
+                          <span className="w-2.5 h-2.5 rounded-full bg-[#27C93F]" />
+                          <span className="ml-2 flex-1 rounded-md bg-white/[0.04] px-3 py-1 font-mono text-[10px] text-zinc-400 truncate">
+                            lumina-dental-drab-eight.vercel.app
                           </span>
                         </div>
+
+                        <div className="relative aspect-[16/10] w-full bg-[#075985]">
+                          <Image
+                            src="/images/lumina-live-screenshot.png"
+                            alt="Lumina Dental Studio live desktop website screenshot"
+                            fill
+                            priority
+                            sizes="(max-width: 1024px) 100vw, 48vw"
+                            className="object-cover object-top"
+                          />
+                          <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/75 via-black/25 to-transparent" />
+
+                          <div className="absolute bottom-3 left-3 right-3 sm:right-36 rounded-xl bg-black/85 backdrop-blur-xl border border-white/[0.14] px-3 py-2 flex items-center justify-between gap-2">
+                            <div className="min-w-0">
+                              <p className="font-mono text-[8.5px] uppercase tracking-widest text-zinc-400">
+                                Desktop + Mobile
+                              </p>
+                              <p className="text-[10.5px] font-semibold text-white mt-0.5 truncate">
+                                A.L.X. AI Engine → Postgres → /staff
+                              </p>
+                            </div>
+                            <span className="shrink-0 inline-flex items-center gap-1 text-[9.5px] font-mono font-semibold text-emerald-400">
+                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                              LIVE
+                            </span>
+                          </div>
+                        </div>
                       </div>
+
+                      {/* Floating Titanium iPhone 15 Pro Mobile Version Mockup */}
+                      <div className="animate-float-slow absolute -bottom-1 right-1 sm:right-0 z-20 w-[124px] sm:w-[152px] rounded-[26px] sm:rounded-[30px] bg-gradient-to-b from-zinc-700 via-zinc-900 to-zinc-800 p-[2px] shadow-[0_24px_60px_-8px_rgba(0,0,0,0.95),0_0_28px_rgba(255,255,255,0.08)]">
+                        <div className="relative rounded-[24px] sm:rounded-[28px] bg-[#08080A] p-[4px] sm:p-[5px]">
+                          {/* Dynamic Island Notch */}
+                          <div className="pointer-events-none absolute top-[8px] sm:top-[10px] left-1/2 -translate-x-1/2 z-20 w-10 sm:w-12 h-2.5 sm:h-3 rounded-full bg-black ring-1 ring-white/10" />
+                          <div className="relative aspect-[9/17.6] w-full rounded-[20px] sm:rounded-[23px] overflow-hidden bg-white">
+                            <Image
+                              src="/images/lumina-mobile-screenshot.png"
+                              alt="Lumina Dental Studio live mobile app-style website screenshot"
+                              fill
+                              sizes="160px"
+                              className="object-cover object-top"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Dual-Platform Caption Pill */}
+                    <div className="mt-2 flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.16em] text-zinc-500 px-1">
+                      <span>Adaptive Desktop &amp; Mobile UI</span>
+                      <span className="text-zinc-400">Live Capture</span>
                     </div>
                   </div>
 
