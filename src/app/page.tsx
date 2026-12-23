@@ -99,6 +99,7 @@ const PRICING = [
     name: "Full Website + AI System",
     originalPrice: "$1,450",
     price: "$1,250",
+    discountBadge: "Save $200",
     cadence: "one-time",
     description: "Complete luxury redesign + 24/7 AI concierge + live staff portal (like Lumina).",
     features: [
@@ -112,7 +113,9 @@ const PRICING = [
   },
   {
     name: "Monthly Care & AI Hosting",
-    price: "$150",
+    originalPrice: "$150",
+    price: "$100",
+    discountBadge: "Save $50/mo",
     cadence: "/ month",
     description: "Hands-off hosting, AI tuning, uptime monitoring, and priority updates.",
     features: [
@@ -622,9 +625,9 @@ export default function PortfolioPage() {
                           {plan.price}
                         </span>
                         <span className="text-xs text-zinc-400">{plan.cadence}</span>
-                        {"originalPrice" in plan && plan.originalPrice && (
+                        {"discountBadge" in plan && plan.discountBadge && (
                           <span className="rounded-full bg-emerald-500/15 border border-emerald-400/30 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-300">
-                            Save $200
+                            {plan.discountBadge}
                           </span>
                         )}
                       </div>
