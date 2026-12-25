@@ -14,7 +14,7 @@ const jetbrains = JetBrains_Mono({
   weight: ["400", "500", "600"],
 });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://alx-digital.vercel.app";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://a-l-x-portfolio.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

@@ -9,7 +9,9 @@ const MARQUEE_STACK = [
   "NEXT.JS 16",
   "TYPESCRIPT 5",
   "CUSTOM AI AGENTS",
+  "DIGITAL VISIT PASSES",
   "SUPABASE POSTGRES + RLS",
+  "AUTOMATED QUEUE LIFECYCLE",
   "HMAC-SHA256 SECURITY",
   "VERCEL GLOBAL EDGE",
   "WCAG 2.1 AA",
@@ -19,24 +21,24 @@ const MARQUEE_STACK = [
 const SERVICES = [
   {
     number: "01",
-    title: "High-Converting Websites",
+    title: "Adaptive Web & Mobile Systems",
     description:
-      "Bespoke Next.js web applications engineered for sub-2s speed, local SEO schema, accessibility, and effortless mobile booking.",
-    tags: ["Next.js 16", "Tailwind CSS", "Local SEO", "AVIF Speed"],
+      "Bespoke Next.js web applications with separate desktop & app-grade mobile UX, custom luxury date/time pickers, instant Digital Visit Passes, and local SEO.",
+    tags: ["Next.js 16", "Desktop + Mobile UI", "Digital Pass", "Local SEO"],
   },
   {
     number: "02",
     title: "24/7 Custom AI Receptionists",
     description:
-      "Guardrailed custom AI agents trained strictly on your services, pricing, and policies — answering questions and booking visits automatically after hours.",
-    tags: ["Function Calling", "Guardrails", "Instant Triage", "24/7 Capture"],
+      "Guardrailed custom AI agents trained strictly on your services, pricing, and live clinic clock — booking, rescheduling, and cancelling in place with zero duplicates.",
+    tags: ["Function Calling", "In-Place Reschedule", "Timezone Guards", "24/7 Capture"],
   },
   {
     number: "03",
-    title: "Private Staff Portals & DBs",
+    title: "Liquid-Glass Staff Portals & DBs",
     description:
-      "Password-protected clinic & operations dashboards powered by Supabase Postgres with Row Level Security, signed sessions, and conflict-free scheduling.",
-    tags: ["Supabase Postgres", "HMAC Auth", "RLS Security", "Live Sync"],
+      "Password-protected operations command centers on Supabase Postgres with automated arrival/missed lifecycle, doctor filters, 1-tap reschedule, clinical notes, and CSV export.",
+    tags: ["Supabase Postgres", "HMAC Auth", "Auto-Cleanup", "Live Sync"],
   },
 ];
 
@@ -45,19 +47,19 @@ const PROCESS_STEPS = [
     step: "01 / Day 1–3",
     title: "Discovery & Interactive Preview",
     detail:
-      "We map your services, brand tone, and booking workflow, then share a live interactive prototype so you approve the exact feel upfront.",
+      "We map your services, brand tone, and booking workflow, then share a live interactive prototype so you approve the exact desktop & mobile feel upfront.",
   },
   {
     step: "02 / Day 4–10",
-    title: "Full-Stack AI & Database Build",
+    title: "Full-Stack AI, Pass & Portal Build",
     detail:
-      "We engineer your custom AI concierge, Supabase Postgres database, private staff portal, and automated conflict-free scheduling.",
+      "We engineer your custom AI concierge (book, reschedule & cancel), Digital Visit Pass + Calendar sync, Supabase Postgres database, and private staff portal.",
   },
   {
     step: "03 / Day 11–14",
     title: "Security Audit & Global Launch",
     detail:
-      "Full production security hardening (CSP, HSTS, rate limiting, CSRF), SEO schema setup, and zero-downtime deployment on Vercel Edge.",
+      "Full production security hardening (CSP, HSTS, rate limiting, CSRF, IDOR & CSV-injection guards), SEO schema setup, and zero-downtime deployment on Vercel Edge.",
   },
 ];
 
@@ -68,7 +70,7 @@ const FAQS = [
   },
   {
     q: "What are the ongoing monthly hosting & AI costs?",
-    a: "For most boutique clinics and small businesses, Vercel + Supabase + AI API usage stays under $10–$25/month directly to those providers — or you can choose our hands-off $150/month care plan.",
+    a: "For most boutique clinics and small businesses, Vercel + Supabase + AI API usage stays under $10–$25/month directly to those providers — or you can choose our hands-off $100/month care plan (discounted from $150/month).",
   },
   {
     q: "How does payment and revision work?",
@@ -76,7 +78,7 @@ const FAQS = [
   },
   {
     q: "Can you customize the AI to follow strict clinic or business rules?",
-    a: "Yes. We build custom guardrails so the AI only answers questions about your verified services, pricing, and policies — and never makes medical diagnoses or off-topic replies.",
+    a: "Yes. We enforce strict clinic guardrails, live timezone past-date/time blocking, and patient ownership verification so the AI safely books, reschedules, or cancels without errors or off-topic replies.",
   },
 ];
 
@@ -88,9 +90,9 @@ const PRICING = [
     description: "Add a 24/7 AI receptionist & smart booking backend to your existing brand.",
     features: [
       "Custom guardrailed AI chat agent",
-      "Automated appointment booking flow",
-      "Supabase Postgres database setup",
-      "Private staff portal (/staff)",
+      "In-place AI book, reschedule & cancel",
+      "Timezone-aware past date/time blocking",
+      "Supabase Postgres + Private /staff portal",
       "Delivered in 5–7 days",
     ],
     featured: false,
@@ -101,13 +103,13 @@ const PRICING = [
     price: "$1,250",
     discountBadge: "Save $200",
     cadence: "one-time",
-    description: "Complete luxury redesign + 24/7 AI concierge + live staff portal (like Lumina).",
+    description: "Complete luxury redesign + 24/7 AI concierge + Digital Pass + live staff portal (like Lumina).",
     features: [
-      "Bespoke Next.js high-converting website",
-      "24/7 Custom AI Receptionist with booking",
-      "Supabase Postgres + Private Staff Portal",
-      "Full Security Hardening & Technical SEO",
-      "Delivered in 10–14 days • 50/50 payment",
+      "Adaptive Desktop + App-Grade Mobile Website",
+      "24/7 AI Concierge (Book, Reschedule & Cancel)",
+      "Instant Digital Visit Pass (PNG + Calendar Sync)",
+      "Liquid-Glass Staff Portal + Auto-Cleanup DB",
+      "Full Security Hardening & SEO • 50/50 payment",
     ],
     featured: true,
   },
@@ -368,65 +370,213 @@ export default function PortfolioPage() {
                   </div>
 
                   {/* Right: Clean Architectural Details */}
-                  <div className="lg:col-span-6 p-7 sm:p-10 flex flex-col justify-between space-y-7">
+                  <div className="lg:col-span-6 p-7 sm:p-10 flex flex-col justify-between space-y-6">
                     <div className="space-y-4">
                       <p className="font-mono text-xs uppercase tracking-[0.18em] text-zinc-400">
-                        Dental Clinic Reference Architecture (Demo)
+                        Dental Clinic Reference Architecture (Live Demo)
                       </p>
                       <h3 className="text-2xl sm:text-[28px] font-bold tracking-tight text-white leading-snug">
-                        Luxury Patient Site + 24/7 AI Concierge + Private Staff Portal
+                        Adaptive Patient Site + 24/7 AI Concierge + Liquid-Glass Staff Portal
                       </h3>
                       <p className="text-sm text-zinc-300/90 leading-relaxed">
-                        A fully functional concept build demonstrating how boutique clinics can
-                        eliminate after-hours lead loss. Visitors get instant answers on pricing
-                        &amp; PPO insurance and book appointments directly into a live Postgres
-                        database.
+                        A full-stack production system engineered to eliminate after-hours lead
+                        loss. Patients explore plain-English treatments with custom studio visuals,
+                        book or reschedule via 24/7 AI with zero duplicates, receive an instant
+                        Digital Visit Pass, and sync live into a private clinic command center.
                       </p>
 
-                      <div className="pt-3 divide-y divide-white/[0.08] border-y border-white/[0.08] text-xs">
-                        <div className="py-3 flex items-start justify-between gap-4">
-                          <span className="font-semibold text-white">24/7 Custom AI Concierge</span>
+                      <div className="pt-2 divide-y divide-white/[0.08] border-y border-white/[0.08] text-xs">
+                        <div className="py-2.5 flex items-start justify-between gap-4">
+                          <span className="font-semibold text-white">24/7 AI Concierge</span>
                           <span className="text-zinc-400 text-right">
-                            Guardrailed answers + auto-booking
+                            Book, reschedule &amp; cancel in-place + time guards
                           </span>
                         </div>
-                        <div className="py-3 flex items-start justify-between gap-4">
-                          <span className="font-semibold text-white">Supabase Postgres + RLS</span>
+                        <div className="py-2.5 flex items-start justify-between gap-4">
+                          <span className="font-semibold text-white">Digital Visit Pass</span>
                           <span className="text-zinc-400 text-right">
-                            Conflict-free sync to private /staff
+                            2× Retina PNG pass + Google &amp; Apple Calendar sync
                           </span>
                         </div>
-                        <div className="py-3 flex items-start justify-between gap-4">
+                        <div className="py-2.5 flex items-start justify-between gap-4">
+                          <span className="font-semibold text-white">Liquid-Glass /staff Portal</span>
+                          <span className="text-zinc-400 text-right">
+                            3h grace → 8h missed auto-cleanup + CSV &amp; notes
+                          </span>
+                        </div>
+                        <div className="py-2.5 flex items-start justify-between gap-4">
                           <span className="font-semibold text-white">Production Hardening</span>
                           <span className="text-zinc-400 text-right">
-                            HMAC cookies, rate limits, CSP &amp; SEO
+                            HMAC auth, IDOR &amp; CSV-injection guards, strict CSP
                           </span>
                         </div>
                       </div>
                     </div>
 
-                    <div className="flex flex-wrap gap-3">
-                      <a
-                        href="https://lumina-dental-drab-eight.vercel.app"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn-shimmer rounded-full bg-white hover:bg-zinc-200 text-black px-6 py-3 text-xs font-bold transition"
-                      >
-                        Launch Live Demo ↗
-                      </a>
-                      <a
-                        href="https://github.com/ALX32066/Lumina-Dental"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="rounded-full bg-white/[0.04] hover:bg-white/[0.1] border border-white/[0.14] text-white px-5 py-3 text-xs font-semibold transition"
-                      >
-                        Source on GitHub ↗
-                      </a>
+                    <div className="space-y-3">
+                      <div className="flex flex-wrap gap-2.5">
+                        <a
+                          href="https://lumina-dental-drab-eight.vercel.app"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn-shimmer rounded-full bg-white hover:bg-zinc-200 text-black px-5 py-3 text-xs font-bold transition"
+                        >
+                          Launch Patient Site ↗
+                        </a>
+                        <a
+                          href="https://lumina-dental-drab-eight.vercel.app/staff"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="rounded-full bg-white/[0.08] hover:bg-white/[0.16] border border-white/25 text-white px-5 py-3 text-xs font-semibold transition"
+                        >
+                          Explore Staff Portal ↗
+                        </a>
+                        <a
+                          href="https://github.com/ALX32066/Lumina-Dental"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="rounded-full bg-white/[0.03] hover:bg-white/[0.1] border border-white/[0.14] text-zinc-300 hover:text-white px-4 py-3 text-xs font-semibold transition"
+                        >
+                          GitHub ↗
+                        </a>
+                      </div>
+                      <p className="font-mono text-[10.5px] text-zinc-500">
+                        Staff Portal Demo Passcode:{" "}
+                        <span className="text-zinc-200 font-semibold tracking-wider">
+                          LUMINA2026
+                        </span>
+                      </p>
                     </div>
                   </div>
                 </div>
               </Tilt3DCard>
             </Reveal3D>
+
+            {/* NEW: Live System Deep-Dive Bento — Staff Portal + Digital Visit Pass */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+              <Reveal3D direction="left" delay={140}>
+                <Tilt3DCard maxTilt={3} className="card-titanium h-full rounded-3xl overflow-hidden flex flex-col">
+                  <div className="p-5 sm:p-6 pb-0">
+                    <div className="rounded-2xl overflow-hidden border border-white/[0.12] bg-[#0B1220] shadow-2xl">
+                      <div className="flex items-center gap-1.5 px-3.5 py-2 bg-[#0D0D0F] border-b border-white/[0.08]">
+                        <span className="w-2 h-2 rounded-full bg-[#FF5F56]" />
+                        <span className="w-2 h-2 rounded-full bg-[#FFBD2E]" />
+                        <span className="w-2 h-2 rounded-full bg-[#27C93F]" />
+                        <span className="ml-2 font-mono text-[9.5px] text-zinc-400 truncate">
+                          lumina-dental-drab-eight.vercel.app/staff
+                        </span>
+                      </div>
+                      <div className="relative aspect-[16/10] w-full bg-[#DCEAF8]">
+                        <Image
+                          src="/images/lumina-staff-screenshot.png"
+                          alt="Lumina Dental Liquid-Glass Private Staff Portal live command center"
+                          fill
+                          sizes="(max-width: 768px) 100vw, 48vw"
+                          className="object-cover object-top"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-4">
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-400">
+                          01 / Clinic Operations Backend
+                        </p>
+                        <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-emerald-400">
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                          LIVE DB
+                        </span>
+                      </div>
+                      <h3 className="text-lg sm:text-xl font-bold text-white mt-2">
+                        Liquid-Glass Staff Command Center
+                      </h3>
+                      <p className="text-xs sm:text-sm text-zinc-300/85 mt-2 leading-relaxed">
+                        Chronological queue sorted by booked date &amp; time, real-time AI revenue
+                        KPIs, doctor-wise filtering, Today Only toggle, 1-tap reschedule modal,
+                        editable patient notes drawer, CSV export, and automatic arrival/missed
+                        cleanup.
+                      </p>
+                    </div>
+                    <div className="pt-3 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <span className="font-mono text-[10.5px] text-zinc-500">
+                        Code: <strong className="text-zinc-200">LUMINA2026</strong>
+                      </span>
+                      <a
+                        href="https://lumina-dental-drab-eight.vercel.app/staff"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold text-white hover:text-zinc-300 transition"
+                      >
+                        Open Live /staff Portal ↗
+                      </a>
+                    </div>
+                  </div>
+                </Tilt3DCard>
+              </Reveal3D>
+
+              <Reveal3D direction="right" delay={180}>
+                <Tilt3DCard maxTilt={3} className="card-titanium h-full rounded-3xl overflow-hidden flex flex-col">
+                  <div className="p-5 sm:p-6 pb-0">
+                    <div className="rounded-2xl overflow-hidden border border-white/[0.12] bg-[#06162D] shadow-2xl">
+                      <div className="flex items-center gap-1.5 px-3.5 py-2 bg-[#0D0D0F] border-b border-white/[0.08]">
+                        <span className="w-2 h-2 rounded-full bg-[#FF5F56]" />
+                        <span className="w-2 h-2 rounded-full bg-[#FFBD2E]" />
+                        <span className="w-2 h-2 rounded-full bg-[#27C93F]" />
+                        <span className="ml-2 font-mono text-[9.5px] text-zinc-400 truncate">
+                          Instant Patient Digital Visit Pass • PNG + Calendar
+                        </span>
+                      </div>
+                      <div className="relative aspect-[16/10] w-full bg-[#06162D]">
+                        <Image
+                          src="/images/lumina-pass-screenshot.png"
+                          alt="Lumina Dental Patient Digital Visit Pass modal with PNG download and Google/Apple Calendar sync"
+                          fill
+                          sizes="(max-width: 768px) 100vw, 48vw"
+                          className="object-cover object-center"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-4">
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-400">
+                          02 / Zero-Friction Patient Retention
+                        </p>
+                        <span className="font-mono text-[10px] text-zinc-300">
+                          PNG + .ICS
+                        </span>
+                      </div>
+                      <h3 className="text-lg sm:text-xl font-bold text-white mt-2">
+                        Instant Digital Visit Pass &amp; Smart Reminders
+                      </h3>
+                      <p className="text-xs sm:text-sm text-zinc-300/85 mt-2 leading-relaxed">
+                        Every booking generates a branded 2× Retina PNG check-in pass, 1-tap Google
+                        &amp; Apple/Outlook calendar sync (with 2-hour alert), and a persistent
+                        device pass pill that automatically updates whenever Aria AI reschedules the
+                        visit.
+                      </p>
+                    </div>
+                    <div className="pt-3 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <span className="font-mono text-[10.5px] text-zinc-500">
+                        Custom Pickers • Zero Past Slots
+                      </span>
+                      <a
+                        href="https://lumina-dental-drab-eight.vercel.app"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold text-white hover:text-zinc-300 transition"
+                      >
+                        Try Live Booking Flow ↗
+                      </a>
+                    </div>
+                  </div>
+                </Tilt3DCard>
+              </Reveal3D>
+            </div>
           </div>
         </section>
 
@@ -475,15 +625,24 @@ export default function PortfolioPage() {
                   <ul className="space-y-3.5 text-sm text-zinc-200">
                     <li className="flex items-start gap-3">
                       <span className="text-emerald-400 font-bold">✓</span>
-                      <span>Custom AI Concierge answers pricing &amp; FAQ questions instantly, 24/7.</span>
+                      <span>
+                        Custom AI Concierge answers pricing &amp; books, reschedules, or cancels
+                        visits 24/7 with zero duplicates.
+                      </span>
                     </li>
                     <li className="flex items-start gap-3">
                       <span className="text-emerald-400 font-bold">✓</span>
-                      <span>Confirmed bookings write directly into your private Supabase staff portal.</span>
+                      <span>
+                        Instant Digital Visit Pass + Calendar sync for patients, synced live into a
+                        private automated staff portal.
+                      </span>
                     </li>
                     <li className="flex items-start gap-3">
                       <span className="text-emerald-400 font-bold">✓</span>
-                      <span>Fast Next.js Edge delivery, AVIF media, and audited production security.</span>
+                      <span>
+                        Adaptive desktop &amp; mobile app UX, Next.js Edge speed, and audited
+                        enterprise-grade security.
+                      </span>
                     </li>
                   </ul>
                 </Tilt3DCard>
